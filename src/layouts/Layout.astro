@@ -1,0 +1,105 @@
+---
+/* src\layouts\Layout.astro */
+import '../styles/global.css';
+import { config } from '../data/config.ts';
+import {
+  jsonLdWebsite,
+  jsonLdOrganization,
+  jsonLdServices,
+  jsonLdFAQ,
+} from '../data/jsonld/index';
+import Navbar from '@/components/section/Navbar.astro';
+import Footer from '@/components/section/Footer.astro';
+import Whatsapp from '@/components/section/Whatsapp.astro';
+
+// Dados de JSON-LD centralizados
+const jsonLdData = {
+  website: jsonLdWebsite,
+  organization: jsonLdOrganization,
+  services: jsonLdServices,
+  faq: jsonLdFAQ,
+};
+
+// Tipagem automática baseada nas chaves do objeto
+type JsonLdKey = keyof typeof jsonLdData;
+
+const {
+  title = config.company.title,
+  description = config.company.description,
+  image = config.meta.social.image,
+  jsonLdItems = [],
+  jsonLdCustom = [],
+} = Astro.props as {
+  title?: string;
+  description?: string;
+  image?: string;
+  jsonLdItems?: JsonLdKey[];
+  jsonLdCustom?: any[]; // permite passar JSONs personalizados
+};
+
+const jsonLdContent = [
+  ...jsonLdCustom,
+  ...jsonLdItems.map((item) => jsonLdData[item]).filter(Boolean),
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={config.meta.author} />
+    <meta name="copyright" content={config.meta.copyright} />
+    <meta name="robots" content={config.meta.robots} />
+    <meta name="keywords" content={config.meta.keywords} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={config.meta.social.type} />
+    <meta property="og:image" content={image} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={config.meta.canonical} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={config.company.social.twitter.url} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:creator" content={config.company.social.twitter.url} />
+
+    <!-- Meta Tags Geográficas -->
+    <meta name="geo.region" content={config.meta.geo.region} />
+    <meta name="geo.placename" content={config.meta.geo.placename} />
+    <meta name="geo.position" content={config.meta.geo.position} />
+
+    {
+      jsonLdContent.map((ld) => (
+        <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+      ))
+    }
+  </head>
+  <body>
+    <Navbar />
+    <slot />
+    <Whatsapp />
+    <Footer />
+
+    <script type="module" src="/scripts/tracking.js"></script>
+    <script src="/scripts/script.js" defer></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      defer></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      defer></script>
+    <script type="module" src="/scripts/animations.js"></script>
+    <script type="module" src="/scripts/toggle.js"></script>
+  </body>
+</html>

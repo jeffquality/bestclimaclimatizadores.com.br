@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { config } from '@/data/config.ts';
+---
+
+<Layout
+  title={`Contato Enviado - ${config.company.name}`}
+  description="Contato Enviado com sucesso."
+  jsonLdItems={['website', 'organization']}
+>
+  <section
+    class="container py-20 flex flex-col items-center justify-center text-center gap-y-4"
+  >
+    <h2 class="hidden">a</h2>
+
+    <div class="flex flex-col items-center justify-center text-center my-10">
+      <span class="font-normal text-3xl text-primary"
+        >Contato Enviado com Sucesso</span
+      >
+      <p class="font-normal text-base text-zinc-500 mb-5">
+        Agora é só aguardar um especialista da {config.company.name} entrar em contato
+        com todas as informações necessárias.
+      </p>
+      <a
+        href="/"
+        aria-label="Página Inicial"
+        title="Página Inicial"
+        class="font-semibold text-base text-white bg-main-600 border border-main-600 rounded-lg px-6"
+        >Home</a
+      >
+    </div>
+  </section>
+</Layout>

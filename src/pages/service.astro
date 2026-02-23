@@ -1,0 +1,34 @@
+---
+import { config } from '@/data/config';
+import Layout from '../layouts/Layout.astro';
+import { generateJsonLdCoverageFromApi } from '../utils/getApiCoverage';
+const coverage = await generateJsonLdCoverageFromApi();
+
+const areaServed = coverage.map(place => ({
+  ...place
+}));
+
+const servicePage = {
+  "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "Service example", //escreva aqui o nome do serviço
+    "provider": {
+      "@type": "Organization",
+      "name": config.company.name,
+      "url": config.company.url,
+      "logo": config.company.logo,
+    },
+    "areaServed": areaServed, //já vem da API buscando todas as regiões
+    "description": "example description", //aqui é a descrição do serviço
+    "url": `${config.company.url}/consultoria-seo`, //aqui é a url do serviço em questão
+};
+
+---
+
+<Layout
+  title="Teste de title"
+  description="Nova descrição para SEO"
+  jsonLdItems={["website", "organization"]}
+  jsonLdCustom={[servicePage]}
+>
+</Layout>

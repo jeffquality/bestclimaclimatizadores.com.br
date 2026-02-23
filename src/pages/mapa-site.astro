@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { config } from '@/data/config.ts';
+---
+
+<Layout
+  title={`Mapa do Site - ${config.company.name}`}
+  description="Mapa do Site"
+  jsonLdItems={['website', 'organization', 'services']}
+>
+  <section class="py-20">
+    <div class="container">
+      <h4 class="font-semibold text-base text-main-600 uppercase text-left">
+        Mapa do Site
+      </h4>
+      <h2 class="font-normal text-4xl text-primary text-left capitalize my-6">
+        Menu de Navegação
+      </h2>
+      <p class="font-normal text-base text-zinc-500 text-left">
+        Clique abaixo e navegue pelas páginas do site.
+      </p>
+      <nav class="col-span-8 lg:col-span-5 m-auto w-full mt-10">
+        <ul class="ml-1.5">
+          <li>
+            <a
+              href="/"
+              title="Home"
+              aria-label="Home"
+              class="font-semibold text-sm text-main-600">Home</a
+            >
+          </li>
+          <li>
+          <li>
+            <a
+              href="/"
+              title="Informações"
+              aria-label="Informações"
+              class="font-semibold text-sm text-main-600">Informações</a
+            >
+          </li>
+          <li>
+            <a
+              href="/"
+              title="Blog"
+              aria-label="Blog"
+              class="font-semibold text-sm text-main-600">Blog</a
+            >
+          </li>
+          <li>
+            <a
+              href="/contato"
+              title="Blog"
+              aria-label="Blog"
+              class="font-semibold text-sm text-main-600">Contato</a
+            >
+          </li>
+
+        </ul>
+      </nav>
+    </div>
+  </section>
+</Layout>

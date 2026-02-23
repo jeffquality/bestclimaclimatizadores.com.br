@@ -1,0 +1,482 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { API_URL, API_KEY } from '../../data/config';
+import { companyInfo } from '@/data/company';
+import '../../styles/dinamicPage.css';
+import { generateJsonLdFromKeywordPage } from '@/data/jsonld/jsonLdKeywordPage';
+import type { KeywordPage } from '@/data/keywordPage';
+import Share from '../../components/keycontent/Share.astro';
+import PreviousKeys from '../../components/keycontent/PreviousKeys.astro';
+import ThumbSp from '../../components/keycontent/ThumbSp.astro';
+import ThumbBr from '@/components/keycontent/ThumbBr.astro';
+import RandomKeys from '../../components/keycontent/RandomKeys.astro';
+import Search from '../../components/keycontent/Search.astro';
+import Articles from '../../components/keycontent/Articles.astro';
+import Form from '../../components/keycontent/Form.astro';
+import { generateJsonLdCoverageFromApi } from 'src/utils/getApiCoverage';
+
+
+// =============================
+// CONFIGURAÇÃO DE REGIONALIZAÇÃO
+// =============================
+// Opções: 'cidade' ou 'bairro'
+// ALTERE AQUI PARA MUDAR O COMPORTAMENTO
+const REGIONALIZACAO_TIPO = 'bairro'; // 'cidade' ou 'bairro'
+
+// -----------------------------
+
+// Geração das rotas estáticas
+// -----------------------------
+export async function getStaticPaths() {
+  const resKeywords = await fetch(`${API_URL}/keyword/all/${API_KEY}`);
+  const keywords = await resKeywords.json();
+  const coverage = await generateJsonLdCoverageFromApi();
+  console.log('coverage: ', coverage)
+  const REGIONALIZACAO_TIPO = 'bairro'; 
+  
+  const paths: { params: { slug: string }; slugBase: string; slugRegional: string | null }[] = [];
+  const slugSet = new Set<string>();
+
+  for (const keyword of keywords) {
+    // slug base
+    if (!slugSet.has(keyword.slug)) {
+      paths.push({ params: { slug: keyword.slug }, slugBase: keyword.slug, slugRegional: null });
+      slugSet.add(keyword.slug);
+    }
+
+    // Só gera slug regionalizado se keywordPageCategoryId não for null
+    if (keyword.keywordPageCategoryId !== null && keyword.keywordPageCategoryId !== undefined) {
+      if (REGIONALIZACAO_TIPO === 'cidade') {
+        // Regionalização por CIDADE (agrupa bairros pela cidade)
+        const cidadesUnicas = new Set<string>();
+        
+        for (const place of coverage) {
+          if (!place.address.addressLocality) continue;
+          
+          const cidade = place.address.addressLocality;
+          if (cidadesUnicas.has(cidade)) continue;
+          cidadesUnicas.add(cidade);
+
+          const cidadeSlug = cidade
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/\s+/g, '-')
+            .replace(/[^\w-]/g, '');
+
+          const fullSlug = `${keyword.slug}-em-${cidadeSlug}`;
+
+          if (!slugSet.has(fullSlug)) {
+            paths.push({
+              params: { slug: fullSlug },
+              slugBase: keyword.slug,
+              slugRegional: cidade,
+            });
+            slugSet.add(fullSlug);
+          }
+        }
+      } else {
+        // Regionalização por BAIRRO (cria páginas para cidade E bairro)
+        const cidadesUnicas = new Set<string>();
+        
+        for (const place of coverage) {
+          if (!place.address.addressLocality) continue;
+          
+          const cidade = place.address.addressLocality;
+          
+          // 1. Criar página da CIDADE (uma vez por cidade)
+          if (!cidadesUnicas.has(cidade)) {
+            cidadesUnicas.add(cidade);
+            
+            const cidadeSlug = cidade
+              .normalize('NFD')
+              .replace(/[\u0300-\u036f]/g, '')
+              .toLowerCase()
+              .replace(/\s+/g, '-')
+              .replace(/[^\w-]/g, '');
+
+            const cidadeFullSlug = `${keyword.slug}-em-${cidadeSlug}`;
+
+            if (!slugSet.has(cidadeFullSlug)) {
+              paths.push({
+                params: { slug: cidadeFullSlug },
+                slugBase: keyword.slug,
+                slugRegional: cidade,
+              });
+              slugSet.add(cidadeFullSlug);
+            }
+          }
+          
+          // 2. Criar página do BAIRRO
+          if (!place.address.streetAddress) continue;
+
+          const bairro = place.address.streetAddress;
+          const bairroSlug = bairro
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/\s+/g, '-')
+            .replace(/[^\w-]/g, '');
+
+          const bairroFullSlug = `${keyword.slug}-em-${bairroSlug}`;
+
+          if (!slugSet.has(bairroFullSlug)) {
+            paths.push({
+              params: { slug: bairroFullSlug },
+              slugBase: keyword.slug,
+              slugRegional: bairro,
+            });
+            slugSet.add(bairroFullSlug);
+          }
+        }
+      }
+    }
+  }
+
+  return paths;
+}
+
+// -----------------------------
+// Busca do conteúdo individual
+// -----------------------------
+const { slug } = Astro.params;
+
+// fetch keywords apenas uma vez
+const allKeywordsRes = await fetch(`${API_URL}/keyword/all/${API_KEY}`);
+const allKeywords: KeywordPage[] = await allKeywordsRes.json();
+const allCoverage = await generateJsonLdCoverageFromApi();
+
+let keywordSlugBase: string | null = null;
+let localRegional: string | null = null;
+let localRegionalCompleto: string | null = null; // bairro + cidade
+
+// -----------------------------
+// Separar slug base do local regional
+// -----------------------------
+for (const k of allKeywords) {
+  if (slug === k.slug) {
+    keywordSlugBase = k.slug;
+    localRegional = null;
+    localRegionalCompleto = null;
+    console.log('slug base: ', keywordSlugBase);
+    break;
+  } else if (slug.startsWith(k.slug + '-em-')) {
+    keywordSlugBase = k.slug;
+    const slugRegional = slug.slice(k.slug.length + 4); // +4 para remover '-em-'
+    
+    // Buscar o nome completo na API de cobertura
+    if (REGIONALIZACAO_TIPO === 'cidade') {
+      // Para cidade, buscar apenas pela cidade
+      const lugar = allCoverage.find((place: any) => {
+        const cidadeSlug = place.address.addressLocality
+          ?.normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/\s+/g, '-')
+          .replace(/[^\w-]/g, '');
+        return cidadeSlug === slugRegional;
+      });
+      
+      if (lugar) {
+        localRegional = lugar.address.addressLocality;
+        localRegionalCompleto = lugar.address.addressLocality;
+      } else {
+        localRegional = slugRegional.replace(/-/g, ' ');
+        localRegionalCompleto = localRegional;
+      }
+    } else {
+      // Para bairro, buscar primeiro por bairro, depois por cidade
+      let lugar = allCoverage.find((place: any) => {
+        const bairroSlug = place.address.streetAddress
+          ?.normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/\s+/g, '-')
+          .replace(/[^\w-]/g, '');
+        return bairroSlug === slugRegional;
+      });
+      
+      // Se não encontrou bairro, tentar cidade
+      if (!lugar) {
+        lugar = allCoverage.find((place: any) => {
+          const cidadeSlug = place.address.addressLocality
+            ?.normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/\s+/g, '-')
+            .replace(/[^\w-]/g, '');
+          return cidadeSlug === slugRegional;
+        });
+        
+        if (lugar) {
+          localRegional = lugar.address.addressLocality;
+          localRegionalCompleto = lugar.address.addressLocality;
+        } else {
+          localRegional = slugRegional.replace(/-/g, ' ');
+          localRegionalCompleto = localRegional;
+        }
+      } else {
+        localRegional = lugar.address.streetAddress;
+        localRegionalCompleto = `${lugar.address.streetAddress}${lugar.address.addressLocality ? `, ${lugar.address.addressLocality}` : ''}`;
+      }
+    }
+    
+    console.log('slug base: ', keywordSlugBase);
+    console.log('local regional: ', localRegional);
+    console.log('local regional completo: ', localRegionalCompleto);
+    break;
+  }
+}
+
+let keywordPage: KeywordPage | null = null;
+if (keywordSlugBase) {
+  keywordPage = await (await fetch(`${API_URL}/keyword/all/${API_KEY}/${keywordSlugBase}`)).json();
+  console.log('Keyword acessada com sucesso para slug:', keywordSlugBase);
+}
+
+const jsonLdCustom = keywordPage ? [generateJsonLdFromKeywordPage(keywordPage)] : [];
+
+// -----------------------------
+// Regionalizados (outras regiões)
+// -----------------------------
+let regionalizados: { title: string; slug: string }[] = [];
+
+if (keywordPage && keywordPage.keywordPageCategoryId !== null && keywordPage.keywordPageCategoryId !== undefined) {
+  const slugSetRegional = new Set<string>();
+
+  if (REGIONALIZACAO_TIPO === 'cidade') {
+    // Listar outras CIDADES
+    const cidadesUnicas = new Set<string>();
+    
+    regionalizados = allCoverage
+      .filter((place: any) => {
+        if (!place.address.addressLocality) return false;
+        const cidade = place.address.addressLocality;
+        if (cidadesUnicas.has(cidade)) return false;
+        cidadesUnicas.add(cidade);
+        return true;
+      })
+      .map((place: any) => {
+        const cidade = place.address.addressLocality;
+        const cidadeSlug = cidade
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/\s+/g, '-')
+          .replace(/[^\w-]/g, '');
+
+        const fullSlug = `${keywordPage.slug}-em-${cidadeSlug}`;
+        if (fullSlug === slug || slugSetRegional.has(fullSlug)) return null;
+
+        slugSetRegional.add(fullSlug);
+        return {
+          title: `${keywordPage.keyword} em ${cidade}`,
+          slug: fullSlug,
+        };
+      })
+      .filter(Boolean)
+      .slice(0, 20) as { title: string; slug: string }[];
+  } else {
+    // Listar CIDADES e BAIRROS
+    const cidadesUnicas = new Set<string>();
+    const regionalizadosTemp: { title: string; slug: string }[] = [];
+    
+    // Primeiro, adicionar as cidades
+    for (const place of allCoverage) {
+      if (!place.address.addressLocality) continue;
+      const cidade = place.address.addressLocality;
+      
+      if (!cidadesUnicas.has(cidade)) {
+        cidadesUnicas.add(cidade);
+        
+        const cidadeSlug = cidade
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/\s+/g, '-')
+          .replace(/[^\w-]/g, '');
+
+        const fullSlug = `${keywordPage.slug}-em-${cidadeSlug}`;
+        if (fullSlug !== slug && !slugSetRegional.has(fullSlug)) {
+          slugSetRegional.add(fullSlug);
+          regionalizadosTemp.push({
+            title: `${keywordPage.keyword} em ${cidade}`,
+            slug: fullSlug,
+          });
+        }
+      }
+    }
+    
+    // Depois, adicionar os bairros
+    for (const place of allCoverage) {
+      if (!place.address.streetAddress) continue;
+      
+      const bairro = place.address.streetAddress;
+      const cidade = place.address.addressLocality;
+      const bairroSlug = bairro
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[^\w-]/g, '');
+
+      const fullSlug = `${keywordPage.slug}-em-${bairroSlug}`;
+      if (fullSlug !== slug && !slugSetRegional.has(fullSlug)) {
+        slugSetRegional.add(fullSlug);
+        regionalizadosTemp.push({
+          title: `${keywordPage.keyword} em ${bairro}${cidade ? `, ${cidade}` : ''}`,
+          slug: fullSlug,
+        });
+      }
+    }
+    
+    regionalizados = regionalizadosTemp.slice(0, 20);
+  }
+}
+
+// -----------------------------
+// Definir Previous / Next
+// -----------------------------
+let previousKeyword: KeywordPage | null = null;
+let nextKeyword: KeywordPage | null = null;
+let keywords: KeywordPage[] = [];
+
+if (keywordPage) {
+  const index = allKeywords.findIndex(k => k.slug.toLowerCase() === keywordPage!.slug.toLowerCase());
+
+  if (index !== -1) {
+    if (index > 0) previousKeyword = allKeywords[index - 1];
+    if (index < allKeywords.length - 1) nextKeyword = allKeywords[index + 1];
+    keywords = allKeywords.filter(k => k.slug.toLowerCase() !== keywordPage!.slug.toLowerCase());
+  }
+}
+---
+
+{
+  keywordPage && keywordPage.keyword ? (
+    <Layout
+      title={localRegionalCompleto ? `${keywordPage.title} em ${localRegionalCompleto}` : keywordPage.title}
+      description={keywordPage.description}
+      jsonLdCustom={jsonLdCustom}
+      image={keywordPage.thumbnail || '/images/logo.png'}
+    >
+      <article
+        class="max-w-7xl flex flex-col items-center mx-auto px-4 py-10 article-content -mt-10 md:mt-2.5"
+        id="pageContent"
+      >
+        <div class="border-t-8 border-t-primary w-3/4 flex flex-col justify-center items-center mt-20">
+          <h4 class="!font-medium !text-[10px] !text-white !uppercase !bg-primary p-2">
+            Informações
+          </h4>
+          <h1 class="!font-bold !text-4xl !text-[#171D32] !mt-1 !mb-1 !text-center">
+           {keywordPage.keyword}{localRegionalCompleto ? ` em ${localRegionalCompleto}` : ''}
+          </h1>
+          <ol class="list-none p-0 flex flex-row flex-wrap justify-center text-gray-600">
+            <li class="flex items-center">
+              <a
+                href="/"
+                class="!font-bold !text-sm !text-[#171D32] !no-underline hover:!text-primary"
+              >
+                Home
+              </a>
+              <span class="mx-2">/</span>
+            </li>
+            <li class="flex items-center">
+              <a
+                href="/informacoes"
+                class="!font-bold !text-sm !text-[#171D32] !no-underline hover:!text-primary"
+              >
+                Informações
+              </a>
+              <span class="mx-2">/</span>
+            </li>
+            <li
+              class="flex items-center text-gray-900 font-medium"
+              aria-current="page"
+            >
+              {keywordPage?.keyword}
+            </li>
+          </ol>
+          <p class="!font-bold !text-sm !text-[#171D32] !uppercase md:!text-left !text-center">
+            Escrito por:
+            <span class="!font-normal !text-[#9195A2] !capitalize">
+              {companyInfo.name}
+            </span>
+          </p>
+        </div>
+
+        <div class="flex flex-col w-full md:flex-row md:items-start gap-2 mt-10">
+          <div class="w-full prose prose-lg keywordPage-content">
+            <img
+              src={keywordPage.thumbnail || '/images/logo.png'}
+              alt={keywordPage.title}
+            />
+            <Fragment set:html={keywordPage.content} />
+            <Share slug={keywordPage.slug} />
+            <hr class="border-[#BDC4DD] my-10" />
+            <PreviousKeys
+              previousKeyword={previousKeyword}
+              nextKeyword={nextKeyword}
+            />
+            <p class="text-xs text-[#656B7C] font-normal">
+              O texto acima "{keywordPage.title}" é de direito reservado. Sua
+              reprodução, parcial ou total, mesmo citando nossos links, é
+              proibida sem a autorização do autor. Plágio é crime e está
+              previsto no artigo 184 do Código Penal.
+              <a
+                href="https://www.planalto.gov.br/Ccivil_03/Leis/L9610.htm"
+                target="_blank"
+                rel="nofollow"
+                title="Planalto"
+                class="!text-[#656B7C]"
+              >
+                Lei n° 9.610-98 sobre direitos autorais
+              </a>
+              .
+            </p>
+            <hr class="border-[#BDC4DD] my-10" />
+            <ThumbSp keywordPage={keywordPage} />
+            <ThumbBr keywordPage={keywordPage} />
+            <RandomKeys keywords={keywords} />
+          </div>
+
+          <div class="w-full md:w-2/4 bg-[#E9E9E93D] py-5 px-2 md:px-8 rounded-lg">
+            <Search />
+            <Articles />
+            <Form keywordValue={keywordPage.keyword} />
+          </div>
+        </div>
+      </article>
+     {regionalizados.length > 0 && (
+        <section class="mt-10 px-4">
+          <h2 class="text-xl font-bold mb-4 text-center">
+            {REGIONALIZACAO_TIPO === 'cidade' ? 'Outras cidades' : 'Outros bairros'}
+          </h2>
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-2 text-center">
+            {regionalizados.map((item) => (
+              <a
+                href={`/informacoes/${item.slug}`}
+                class="border border-gray-300 rounded p-2 text-xs hover:bg-primary hover:text-white transition"
+              >
+                {item.title}
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </Layout>
+  ) : (
+    <Layout
+      title="Página não encontrada"
+      description="A keyword solicitada não foi encontrada."
+      jsonLdItems={['website']}
+    >
+      <section class="max-w-4xl mx-auto px-4 py-20 text-center">
+        <h1 class="text-3xl font-bold mb-4">Página não encontrada</h1>
+        <p class="text-gray-600">
+          O conteúdo que você tentou acessar não existe ou foi removido.
+        </p>
+      </section>
+    </Layout>
+  )
+}

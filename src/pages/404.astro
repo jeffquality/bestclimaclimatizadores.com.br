@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { config } from '@/data/config.ts';
+---
+
+<Layout
+  title={`Página não Encontrada - ${config.company.name}`}
+  description="Erro 404 - A página que você procura não existe."
+  jsonLdItems={['website', 'organization']}
+>
+  <section
+    class="mt-20 py-20 flex flex-col items-center justify-center text-center gap-y-4"
+  >
+    <svg
+      width="347"
+      height="145"
+      viewBox="0 0 387 145"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M340.866 142.4V117.6H272.266V95.2004L337.266 2.40039H368.866V93.2004H386.666V117.6H368.866V142.4H340.866ZM302.066 93.2004H342.666V33.2004L302.066 93.2004Z"
+        fill="#00ac25"></path>
+      <path
+        d="M192.455 144.8C179.655 144.8 168.655 141.733 159.455 135.6C150.255 129.467 143.189 121 138.255 110.2C133.322 99.2667 130.855 86.6667 130.855 72.4C130.855 58.1333 133.322 45.6 138.255 34.8C143.189 23.8667 150.255 15.3333 159.455 9.2C168.655 3.06666 179.655 0 192.455 0C205.255 0 216.189 3.06666 225.255 9.2C234.455 15.3333 241.522 23.8667 246.455 34.8C251.389 45.6 253.855 58.1333 253.855 72.4C253.855 86.6667 251.389 99.2667 246.455 110.2C241.522 121 234.455 129.467 225.255 135.6C216.189 141.733 205.255 144.8 192.455 144.8ZM192.455 119.6C198.989 119.6 204.722 117.667 209.655 113.8C214.589 109.933 218.455 104.533 221.255 97.6C224.055 90.5333 225.455 82.1333 225.455 72.4C225.455 62.6667 224.055 54.3333 221.255 47.4C218.455 40.3333 214.589 34.8667 209.655 31C204.722 27.1333 198.989 25.2 192.455 25.2C185.922 25.2 180.189 27.1333 175.255 31C170.322 34.8667 166.455 40.3333 163.655 47.4C160.855 54.3333 159.455 62.6667 159.455 72.4C159.455 82.1333 160.855 90.5333 163.655 97.6C166.455 104.533 170.322 109.933 175.255 113.8C180.189 117.667 185.922 119.6 192.455 119.6Z"
+        fill="#00ac25"></path>
+      <path
+        d="M68.6 142.4V117.6H0V95.2004L65 2.40039H96.6V93.2004H114.4V117.6H96.6V142.4H68.6ZM29.8 93.2004H70.4V33.2004L29.8 93.2004Z"
+        fill="#00ac25"></path>
+    </svg>
+    <h2 class="font-normal text-4xl text-primary">Página Não Encontrada</h2>
+    <p class="font-normal text-base text-zinc-500">
+      Parece que algo deu errado. Volte para a página inicial.
+    </p>
+    <a
+      href="/"
+      title="Home"
+      aria-label="Home"
+      class="border border-main-600 bg-main-600 text-white text-base font-semibold !py-2 !px-4 rounded-md hover:border-main hover:bg-transparent hover:text-primary transition-all"
+      >Página Inicial</a
+    >
+  </section>
+</Layout>
