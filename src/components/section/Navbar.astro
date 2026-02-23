@@ -1,84 +1,225 @@
 ---
-    import { Icon } from 'astro-icon/components';
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import imagem4 from "src/assets/logo.png";
 ---
-<div class="top-0 right-0 left-0 bg-gray-50 transition-all h-auto z-50 py-5 is-sticky fade-in">
-  <div class="container 2xl:max-w-[1320px] mx-auto px-[12px]">
-      <div class="flex items-center relative flex-wrap lg:flex-nowrap justify-between lg:justify-start">
-          <div class="inline-block max-w-[130px] ltr:mr-[15px] rtl:ml-[15px]">
-              <img src="/images/logo-quality.png" alt="logo da empresa Quality SMI" class="inline-block dark:hidden">
-          </div>
-          <button aria-label="Abrir menu" data-trigger="nav-02" type="button" class="inline-block relative leading-none lg:hidden">
-              <span class="h-[3px] w-[30px] my-[5px] block bg-black dark:bg-white"></span>
-              <span class="h-[3px] w-[30px] my-[5px] block bg-black dark:bg-white"></span>
-              <span class="h-[3px] w-[30px] my-[5px] block bg-black dark:bg-white"></span>
-          </button>
-          <div class="hidden lg:flex items-center grow basis-full"><!-- For Big Devices -->
-              <ul class="flex ltr:ml-[30px] rtl:mr-[30px] ltr:xl:ml-[55px] rtl:xl:mr-[55px] flex-row gap-[30px] xl:gap-[50px]">
-                  <li>
-                      <a href="/" class="font-medium text-gray-700 dark:text-main-600 transition-all hover:text-main-600 text-[15px] xl:text-md">
-                          Home
-                      </a>
-                  </li>
-                  <li>
-                      <a href="/blog" class="font-medium text-gray-700 dark:text-gray-400 transition-all hover:text-main-600 text-[15px] xl:text-md">
-                          Blog
-                      </a>
-                  </li>
-                  <li>
-                      <a href="/informacoes" class="font-medium text-gray-700 dark:text-gray-400 transition-all hover:text-main-600 text-[15px] xl:text-md">
-                          Informações
-                      </a>
-                  </li>
-              </ul>
-          </div>
-          <div data-rec-trigger="nav-02" class="bg-white dark:bg-black mt-[20px] p-[20px] md:p-[30px] w-full hidden lg:!hidden"><!-- For Resposive -->
-              <ul>
-                  <li class="my-[14px] md:my-[16px] first:mt-0 last:mb-0">
-                      <a href="fp-index.html" class="font-medium text-main-600 dark:text-main-600 transition-all hover:text-main-600">
-                          Home
-                      </a>
-                  </li>
-                  <li class="my-[14px] md:my-[16px] first:mt-0 last:mb-0">
-                      <a href="fp-features.html" class="font-medium text-gray-500 dark:text-gray-400 transition-all hover:text-main-600">
-                          Features
-                      </a>
-                  </li>
-                  <li class="my-[14px] md:my-[16px] first:mt-0 last:mb-0">
-                      <a href="fp-team.html" class="font-medium text-gray-500 dark:text-gray-400 transition-all hover:text-main-600">
-                          Our Team
-                      </a>
-                  </li>
-                  <li class="my-[14px] md:my-[16px] first:mt-0 last:mb-0">
-                      <a href="fp-faq.html" class="font-medium text-gray-500 dark:text-gray-400 transition-all hover:text-main-600">
-                          FAQ's
-                      </a>
-                  </li>
-                  <li class="my-[14px] md:my-[16px] first:mt-0 last:mb-0">
-                      <a href="fp-contact.html" class="font-medium text-gray-500 dark:text-gray-400 transition-all hover:text-main-600">
-                          Contact
-                      </a>
-                  </li>
-                  <li class="my-[14px] md:my-[16px] first:mt-0 last:mb-0">
-                      <a href="index.html" class="font-medium text-gray-500 dark:text-gray-400 transition-all hover:text-main-600">
-                          Admin
-                      </a>
-                  </li>
-              </ul>
-              <div class="flex items-center gap-[15px] mt-[14px] md:mt-[16px]">
-                  <a href="sign-in.html" class="inline-block text-main-600 lg:text-[15px] xl:text-[16px] py-[11px] px-[17px] rounded-md transition-all font-medium border border-main-600 hover:text-white hover:bg-main-500 hover:border-main-500">
-                      <span class="inline-block relative ltr:pl-[25px] rtl:pr-[25px] ltr:md:pl-[29px] rtl:md:pr-[29px]">
-                        <Icon class="absolute ltr:left-0 rtl:right-0 top-1/2 -translate-y-1/2 !text-[20px] md:!text-[24px] text-black " name="lucide:log-in" />
-                          Login
-                      </span>
-                  </a>
-                  <a href="sign-up.html" class="inline-block lg:text-[15px] xl:text-[16px] py-[11px] px-[17px] bg-main-600 text-white rounded-md transition-all font-medium border border-main-600 hover:bg-main-500 hover:border-main-500">
-                      <span class="inline-block relative ltr:pl-[25px] rtl:pr-[25px] ltr:md:pl-[29px] rtl:md:pr-[29px]">
-                        <Icon class="absolute ltr:left-0 rtl:right-0 top-1/2 -translate-y-1/2 !text-[20px] md:!text-[24px] text-black " name="lucide:user-round" />
-                          Register
-                      </span>
-                  </a>
-              </div>
-          </div>
-      </div>
-  </div>
-</div>
+
+<header class="w-full bg-white z-50 is-sticky shadow-sm">
+    <div class="border-b border-gray-200">
+        <div
+            class="container 2xl:max-w-[1320px] mx-auto px-[15px] py-4 flex justify-between items-center"
+        >
+            <a href="/" class="inline-block max-w-[200px]">
+                <Image src={imagem4} alt="imagem" class="rounded-md" />
+            </a>
+
+            <button
+                aria-label="Abrir menu"
+                data-trigger="nav-02"
+                type="button"
+                class="lg:hidden relative leading-none p-2 focus:outline-none"
+            >
+                <span
+                    class="h-[3px] w-[30px] my-[5px] block bg-gray-800 transition-all"
+                ></span>
+                <span
+                    class="h-[3px] w-[30px] my-[5px] block bg-gray-800 transition-all"
+                ></span>
+                <span
+                    class="h-[3px] w-[30px] my-[5px] block bg-gray-800 transition-all"
+                ></span>
+            </button>
+
+            <div class="hidden lg:flex items-center gap-8">
+                <div class="flex items-center gap-3">
+                    <Icon
+                        name="lucide:phone-call"
+                        class="text-[36px] text-[#40C4D8]"
+                    />
+                    <div class="flex flex-col">
+                        <span class="text-sm text-gray-400">Fale Conosco</span>
+                        <span class="font-bold text-gray-800"
+                            >(11) 98392-4544</span
+                        >
+                    </div>
+                </div>
+                <div class="h-10 w-[1px] bg-gray-200"></div>
+                <div class="flex items-center gap-3">
+                    <Icon
+                        name="lucide:mail"
+                        class="text-[36px] text-[#40C4D8]"
+                    />
+                    <div class="flex flex-col">
+                        <span class="text-sm text-gray-400">E-mail</span>
+                        <span class="font-bold text-gray-800"
+                            >contato@bestdoors.com.br</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container 2xl:max-w-[1320px] mx-auto px-[15px]">
+        <div class="hidden lg:flex justify-between items-center py-4">
+            <nav>
+                <ul
+                    class="flex items-center gap-8 font-bold text-gray-600 text-[14px]"
+                >
+                    <li>
+                        <a
+                            href="/"
+                            class="hover:text-[#40C4D8] transition-colors"
+                            >HOME</a>
+                    </li>
+                    <li>
+                        <a
+                            href="/sobre"
+                            class="hover:text-[#40C4D8] transition-colors"
+                            >A BEST CLIMA</a>
+                    </li>
+                    <li class="relative group cursor-pointer">
+                        <a
+                            href="/produtos"
+                            class="flex items-center gap-1 hover:text-[#40C4D8] transition-colors"
+                        >
+                            PRODUTOS <Icon
+                                name="lucide:chevron-down"
+                                class="text-[#40C4D8] w-4 h-4 mt-0.5"
+                            />
+                        </a>
+                    </li>
+                    <li>
+                        <a
+                            href="/informacoes"
+                            class="hover:text-[#40C4D8] transition-colors"
+                            >INFORMAÇÕES</a>
+                    </li>
+                    <li>
+                        <a
+                            href="/blog"
+                            class="hover:text-[#40C4D8] transition-colors"
+                            >BLOG</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="flex items-center gap-5">
+                <div class="flex gap-3">
+                    <a
+                        href="#"
+                        aria-label="WhatsApp"
+                        class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-[#40C4D8] hover:bg-[#40C4D8] hover:text-white transition-all"
+                    >
+                        <Icon name="mdi:whatsapp" class="text-xl" />
+                    </a>
+                    <a
+                        href="#"
+                        aria-label="Facebook"
+                        class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-[#40C4D8] hover:bg-[#40C4D8] hover:text-white transition-all"
+                    >
+                        <Icon name="mdi:facebook" class="text-xl" />
+                    </a>
+                    <a
+                        href="#"
+                        aria-label="Instagram"
+                        class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-[#40C4D8] hover:bg-[#40C4D8] hover:text-white transition-all"
+                    >
+                        <Icon name="mdi:instagram" class="text-xl" />
+                    </a>
+                </div>
+
+                <div class="h-8 w-[1px] bg-gray-200"></div>
+
+                <a
+                    href="/contato"
+                    class="bg-[#0F5677] text-white px-7 py-3.1 rounded-lg font-semibold text-[13px] hover:bg-[#0a3f58] transition-colors"
+                >
+                    FALE CONOSCO
+                </a>
+            </div>
+        </div>
+
+        <div
+            data-rec-trigger="nav-02"
+            class="hidden flex-col bg-white py-4 lg:!hidden w-full"
+        >
+            <ul class="flex flex-col gap-4 font-bold text-gray-700 text-[15px]">
+                <li><a href="/" class="block hover:text-[#40C4D8]">HOME</a></li>
+                <li>
+                    <a href="/sobre" class="block hover:text-[#40C4D8]"
+                        >A BEST CLIMA</a>
+                </li>
+                <li>
+                    <a
+                        href="/produtos"
+                        class="flex items-center justify-between hover:text-[#40C4D8]"
+                    >
+                        PRODUTOS <Icon
+                            name="lucide:chevron-down"
+                            class="text-[#40C4D8]"
+                        />
+                    </a>
+                </li>
+                <li>
+                    <a href="/informacoes" class="block hover:text-[#40C4D8]"
+                        >INFORMAÇÕES</a>
+                </li>
+                <li>
+                    <a href="/blog" class="block hover:text-[#40C4D8]">BLOG</a>
+                </li>
+            </ul>
+
+            <hr class="my-5 border-gray-100" />
+
+            <div class="flex flex-col gap-5">
+                <div class="flex items-center gap-3">
+                    <Icon
+                        name="lucide:phone-call"
+                        class="text-[28px] text-[#40C4D8]"
+                    />
+                    <span class="font-bold text-gray-800">(11) 98392-4544</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <Icon
+                        name="lucide:mail"
+                        class="text-[28px] text-[#40C4D8]"
+                    />
+                    <span class="font-bold text-gray-800 text-sm"
+                        >contato@bestdoors.com.br</span
+                    >
+                </div>
+
+                <div class="flex justify-between items-center mt-2">
+                    <div class="flex gap-2">
+                        <a
+                            href="#"
+                            class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-[#40C4D8]"
+                        >
+                            <Icon name="mdi:whatsapp" class="text-xl" />
+                        </a>
+                        <a
+                            href="#"
+                            class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-white"
+                        >
+                            <Icon name="mdi:facebook" class="text-xl" />
+                        </a>
+                        <a
+                            href="#"
+                            class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-[#40C4D8]"
+                        >
+                            <Icon name="mdi:instagram" class="text-xl" />
+                        </a>
+                    </div>
+                </div>
+
+                <a
+                    href="/contato"
+                    class="bg-[#0F5677] text-white px-6 py-3 mt-2 rounded font-semibold text-[14px] text-center w-full"
+                >
+                    FALE CONOSCO
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
