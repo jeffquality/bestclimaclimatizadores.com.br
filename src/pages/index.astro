@@ -1,5 +1,30 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Vantagens from "src/components/section/Vantagens.astro";
+import Wpp from "src/components/section/Wpp.astro";
+import Lider from "src/components/section/Lider.astro";
+import { Image } from "astro:assets";
+import pessoas from "src/assets/home/pessoas.png";
+import tecno from "src/assets/home/tecno.png";
+import produto1 from "src/assets/home/1.png";
+import produto2 from "src/assets/home/2.png";
+import produto3 from "src/assets/home/3.png";
+import produto4 from "src/assets/home/4.png";
+import produto5 from "src/assets/home/5.png";
+import produto6 from "src/assets/home/6.png";
+import produto7 from "src/assets/home/7.png";
+import produto8 from "src/assets/home/8.png";
+import produto9 from "src/assets/home/9.png";
+import banner1 from "src/assets/home/produto1.png";
+import banner2 from "src/assets/home/produto2.png";
+import banner3 from "src/assets/home/produto3.png";
+import banner4 from "src/assets/home/produto4.png";
+import card1 from "src/assets/home/card1.png";
+import card2 from "src/assets/home/card2.png";
+import blog1 from "src/assets/home/blog1.png";
+import blog2 from "src/assets/home/blog2.png";
+import blog3 from "src/assets/home/blog3.png";
+import { config } from "@/data/config";
 ---
 
 <Layout
@@ -56,4 +81,1131 @@ import Layout from "../layouts/Layout.astro";
       </div>
     </div>
   </section>
+  <section class="py-16 lg:py-24 bg-white font-sans">
+    <div class="container 2xl:max-w-[1320px] mx-auto px-[15px]">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+        <div class="flex flex-col">
+          <span
+            class="text-[#40C4D8] text-[13px] font-bold uppercase tracking-wider mb-3 flex items-center gap-2"
+          >
+            <span class="w-1.5 h-1.5 bg-[#40C4D8] inline-block"></span> QUEM SOMOS
+          </span>
+          <h2
+            class="text-3xl md:text-4xl lg:text-[42px] font-semibold text-gray-800 leading-tight mb-8"
+          >
+            Soluções inteligentes<br class="hidden md:block" /> para climatização
+          </h2>
+
+          <Image src={tecno} alt="imagem" class="rounded-md" />
+        </div>
+
+        <div class="flex flex-col">
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 gap-8 border-b border-gray-100 pb-8 mb-8"
+          >
+            <div>
+              <h3 class="text-[19px] text-gray-700 font-semibold mb-3">
+                Missão
+              </h3>
+              <p class="text-gray-500 text-[14px] leading-relaxed">
+                Oferecer soluções que proporcionem conforto térmico e eficiência
+                energética para diferentes tipos de ambientes.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-[19px] text-gray-700 font-semibold mb-3">
+                Visão
+              </h3>
+              <p class="text-gray-500 text-[14px] leading-relaxed">
+                Ser referência em climatização eficiente no mercado nacional e
+                reconhecida pela qualidade dos produtos oferecidos.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6 mb-10">
+            <a
+              href="/quem-somos"
+              class="bg-[#40C4D8] hover:bg-[#35a8b9] text-white font-semibold py-3.5 px-8 rounded shadow-sm transition-all text-[15px]"
+            >
+              Saiba Mais
+            </a>
+
+            <div class="flex items-center gap-4">
+              <Image src={pessoas} alt="imagem" class="rounded-md" />
+              <div class="flex flex-col">
+                <span
+                  class="text-gray-400 text-[12px] font-medium leading-none mb-1"
+                  >Mais de 10.000</span
+                >
+                <span class="text-gray-800 font-bold text-[14px] leading-none"
+                  >Clientes Satisfeitos</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div
+              class="relative bg-[url('/images/fundo1.png')] bg-cover bg-center bg-no-repeat p-6 lg:p-8 rounded-[24px] flex flex-col min-h-[220px] overflow-hidden border border-gray-100/50 shadow-sm"
+            >
+              <div class="relative z-10">
+                <h4
+                  class="text-gray-800 text-[13px] font-semibold uppercase tracking-wide"
+                >
+                  Economia de até
+                </h4>
+                <div class="h-[1px] w-12 bg-gray-200 mt-3 mb-6"></div>
+              </div>
+
+              <div class="relative z-10 mb-4 flex items-baseline">
+                <span
+                  class="text-6xl font-bold text-gray-800 tracking-tighter leading-none"
+                  >90</span
+                >
+                <span
+                  class="text-4xl font-bold text-[#40C4D8] tracking-tighter ml-1"
+                  >%</span
+                >
+              </div>
+
+              <div class="relative z-10 mt-auto">
+                <span
+                  class="text-gray-500 text-[11px] font-medium uppercase tracking-wider"
+                  >Com nossos climatizadores</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="relative bg-[url('/images/fundo2.png')] bg-cover bg-center bg-no-repeat p-6 lg:p-8 rounded-[24px] flex flex-col min-h-[220px] overflow-hidden border border-gray-100/50 shadow-sm"
+            >
+              <div class="relative z-10">
+                <h4
+                  class="text-gray-800 text-[13px] font-semibold uppercase tracking-wide"
+                >
+                  Instalação Simples
+                </h4>
+                <div class="h-[1px] w-12 bg-gray-200 mt-3 mb-6"></div>
+              </div>
+
+              <div class="relative z-10 mb-4 flex items-center">
+                <span
+                  class="text-4xl font-bold text-[#40C4D8] leading-none mb-1"
+                  >+</span
+                >
+                <span
+                  class="text-4xl font-bold text-gray-800 tracking-tight ml-1 leading-none"
+                  >Agilidade</span
+                >
+              </div>
+
+              <div class="relative z-10 mt-auto">
+                <span
+                  class="text-gray-500 text-[11px] font-medium uppercase tracking-wider"
+                  >Instalação Profissional</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="relative bg-[url('/images/fundo3.png')] bg-cover bg-center bg-no-repeat p-6 lg:p-8 rounded-[24px] flex flex-col min-h-[220px] overflow-hidden border border-gray-100/50 shadow-sm"
+            >
+              <div class="relative z-10">
+                <h4
+                  class="text-gray-800 text-[13px] font-semibold uppercase tracking-wide"
+                >
+                  Climatizadores Sustentáveis
+                </h4>
+                <div class="h-[1px] w-12 bg-gray-200 mt-3 mb-6"></div>
+              </div>
+
+              <div class="relative z-10 mb-4 flex items-center">
+                <span
+                  class="text-4xl font-bold text-[#40C4D8] leading-none mb-1"
+                  >+</span
+                >
+                <span
+                  class="text-4xl font-bold text-gray-800 tracking-tight ml-1 leading-none"
+                  >Sustentável</span
+                >
+              </div>
+
+              <div class="relative z-10 mt-auto">
+                <span
+                  class="text-gray-500 text-[11px] font-medium uppercase tracking-wider"
+                  >Produtos mais sustentáveis</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="relative bg-[url('/images/fundo4.png')] bg-cover bg-center bg-no-repeat p-6 lg:p-8 rounded-[24px] flex flex-col min-h-[220px] overflow-hidden border border-gray-100/50 shadow-sm"
+            >
+              <div class="relative z-10">
+                <h4
+                  class="text-gray-800 text-[13px] font-semibold uppercase tracking-wide"
+                >
+                  Variedade de Climatizadores
+                </h4>
+                <div class="h-[1px] w-12 bg-gray-200 mt-3 mb-6"></div>
+              </div>
+
+              <div class="relative z-10 mb-4 flex items-center">
+                <span
+                  class="text-4xl font-bold text-[#40C4D8] leading-none mb-1"
+                  >+</span
+                >
+                <span
+                  class="text-4xl font-bold text-gray-800 tracking-tight ml-1 leading-none"
+                  >Variedade</span
+                >
+              </div>
+
+              <div class="relative z-10 mt-auto">
+                <span
+                  class="text-gray-500 text-[11px] font-medium uppercase tracking-wider"
+                  >Opções para diferentes usos</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section
+    class="py-30 overflow-hidden bg-[url('/images/fundo5.png')] bg-cover bg-center bg-no-repeat"
+  >
+    <div class="max-w-7xl mx-auto px-4 relative">
+      <span
+        class="text-[#40C4D8] text-[13px] font-bold uppercase tracking-wider mb-3 flex items-center justify-center w-full gap-2"
+      >
+        <span class="w-1.5 h-1.5 bg-[#40C4D8] inline-block"></span> produtos
+      </span>
+      <div class="text-center mb-16">
+        <h2 class="text-[42px] font-semibold text-[#333333] mt-2">
+          Climatizadores
+        </h2>
+      </div>
+
+      <div class="relative w-full">
+        <button
+          id="btnPrev"
+          class="absolute -left-2 md:-left-6 top-1/2 -translate-y-1/2 z-20 bg-white border border-gray-100 p-3 shadow-md rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 text-cyan-600"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+
+        <button
+          id="btnNext"
+          class="absolute -right-2 md:-right-6 top-1/2 -translate-y-1/2 z-20 bg-[#40D1DF] p-4 shadow-xl rounded-lg hover:bg-[#35b9c7] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 text-white"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+
+        <div class="overflow-hidden px-4 py-6 -mx-4">
+          <div
+            id="sliderTrack"
+            class="flex gap-8 transition-transform duration-500 ease-out will-change-transform"
+          >
+            <div
+              class="card min-w-[100%] md:min-w-[calc(33.333%-1.35rem)] bg-white rounded-[20px] border border-gray-100 p-10 shadow-[0_10px_30px_rgba(0,0,0,0.04)] flex flex-col items-center flex-shrink-0 cursor-pointer hover:shadow-lg transition-shadow"
+            >
+              <div
+                class="h-60 w-full flex items-center justify-center mb-8 mt-8"
+              >
+                <Image src={produto1} alt="imagem" class="" />
+              </div>
+              <h3
+                class="text-[#2D3748] font-bold text-xl text-center leading-tight"
+              >
+                Produto 06
+              </h3>
+            </div>
+
+            <div
+              class="card min-w-[100%] md:min-w-[calc(33.333%-1.35rem)] bg-white rounded-[20px] border border-gray-100 p-10 shadow-[0_10px_30px_rgba(0,0,0,0.04)] flex flex-col items-center flex-shrink-0 cursor-pointer hover:shadow-lg transition-shadow"
+            >
+              <div
+                class="h-60 w-full flex items-center justify-center mb-8 mt-8"
+              >
+                <Image src={produto2} alt="imagem" class="" />
+              </div>
+              <h3
+                class="text-[#2D3748] font-bold text-xl text-center leading-tight"
+              >
+                Climatizador Semi Industrial TB-25 Big Tank
+              </h3>
+            </div>
+
+            <div
+              class="card min-w-[100%] md:min-w-[calc(33.333%-1.35rem)] bg-white rounded-[20px] border border-gray-100 p-10 shadow-[0_10px_30px_rgba(0,0,0,0.04)] flex flex-col items-center flex-shrink-0 cursor-pointer hover:shadow-lg transition-shadow"
+            >
+              <div
+                class="h-60 w-full flex items-center justify-center mb-8 mt-8"
+              >
+                <Image src={produto3} alt="imagem" class="" />
+              </div>
+              <h3
+                class="text-[#2D3748] font-bold text-xl text-center leading-tight"
+              >
+                Climatizador Industrial TB-20
+              </h3>
+            </div>
+
+            <div
+              class="card min-w-[100%] md:min-w-[calc(33.333%-1.35rem)] bg-white rounded-[20px] border border-gray-100 p-10 shadow-[0_10px_30px_rgba(0,0,0,0.04)] flex flex-col items-center flex-shrink-0 cursor-pointer hover:shadow-lg transition-shadow"
+            >
+              <div
+                class="h-60 w-full flex items-center justify-center mb-8 mt-8"
+              >
+                <Image src={produto4} alt="imagem" class="" />
+              </div>
+              <h3
+                class="text-[#2D3748] font-bold text-xl text-center leading-tight"
+              >
+                Climatizador Industrial TB-30
+              </h3>
+            </div>
+            <div
+              class="card min-w-[100%] md:min-w-[calc(33.333%-1.35rem)] bg-white rounded-[20px] border border-gray-100 p-10 shadow-[0_10px_30px_rgba(0,0,0,0.04)] flex flex-col items-center flex-shrink-0 cursor-pointer hover:shadow-lg transition-shadow"
+            >
+              <div
+                class="h-60 w-full flex items-center justify-center mb-8 mt-8"
+              >
+                <Image src={produto5} alt="imagem" class="" />
+              </div>
+              <h3
+                class="text-[#2D3748] font-bold text-xl text-center leading-tight"
+              >
+                Climatizador Industrial TB-60
+              </h3>
+            </div>
+            <div
+              class="card min-w-[100%] md:min-w-[calc(33.333%-1.35rem)] bg-white rounded-[20px] border border-gray-100 p-10 shadow-[0_10px_30px_rgba(0,0,0,0.04)] flex flex-col items-center flex-shrink-0 cursor-pointer hover:shadow-lg transition-shadow"
+            >
+              <div
+                class="h-60 w-full flex items-center justify-center mb-8 mt-8"
+              >
+                <Image src={produto6} alt="imagem" class="" />
+              </div>
+              <h3
+                class="text-[#2D3748] font-bold text-xl text-center leading-tight"
+              >
+                Climatizador Portátil TB-7P Light Analógico
+              </h3>
+            </div>
+            <div
+              class="card min-w-[100%] md:min-w-[calc(33.333%-1.35rem)] bg-white rounded-[20px] border border-gray-100 p-10 shadow-[0_10px_30px_rgba(0,0,0,0.04)] flex flex-col items-center flex-shrink-0 cursor-pointer hover:shadow-lg transition-shadow"
+            >
+              <div
+                class="h-60 w-full flex items-center justify-center mb-8 mt-8"
+              >
+                <Image src={produto7} alt="imagem" class="" />
+              </div>
+              <h3
+                class="text-[#2D3748] font-bold text-xl text-center leading-tight"
+              >
+                Climatizador Portátil TB-10P Analógico
+              </h3>
+            </div>
+            <div
+              class="card min-w-[100%] md:min-w-[calc(33.333%-1.35rem)] bg-white rounded-[20px] border border-gray-100 p-10 shadow-[0_10px_30px_rgba(0,0,0,0.04)] flex flex-col items-center flex-shrink-0 cursor-pointer hover:shadow-lg transition-shadow"
+            >
+              <div
+                class="h-60 w-full flex items-center justify-center mb-8 mt-8"
+              >
+                <Image src={produto8} alt="imagem" class="" />
+              </div>
+              <h3
+                class="text-[#2D3748] font-bold text-xl text-center leading-tight"
+              >
+                Climatizador Portátil TB-14P Double
+              </h3>
+            </div>
+            <div
+              class="card min-w-[100%] md:min-w-[calc(33.333%-1.35rem)] bg-white rounded-[20px] border border-gray-100 p-10 shadow-[0_10px_30px_rgba(0,0,0,0.04)] flex flex-col items-center flex-shrink-0 cursor-pointer hover:shadow-lg transition-shadow"
+            >
+              <div
+                class="h-60 w-full flex items-center justify-center mb-8 mt-8"
+              >
+                <Image src={produto9} alt="imagem" class="" />
+              </div>
+              <h3
+                class="text-[#2D3748] font-bold text-xl text-center leading-tight"
+              >
+                Climatizador Semi Industrial TB-10 turbo
+              </h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <button
+          class="bg-[#40D1DF] hover:bg-[#35b9c7] text-white font-bold py-4 px-12 rounded-lg shadow-md transition-all uppercase text-sm tracking-widest"
+        >
+          Ver Todos os Produtos
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="relative pt-24 pb-24 bg-white">
+    <div class="absolute bottom-0 left-0 w-full h-[45%] bg-[#F4F7F6] z-0"></div>
+
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+      <div class="text-center mb-16">
+        <span
+          class="text-[#40C4D8] text-[13px] font-bold uppercase tracking-wider mb-3 flex items-center justify-center w-full gap-2"
+        >
+          <span class="w-1.5 h-1.5 bg-[#40C4D8] inline-block"></span> UTILIZAÇÃO
+        </span>
+        <h2
+          class="text-[40px] md:text-[46px] font-bold text-[#2D3748] leading-[1.15]"
+        >
+          Produtos para <br class="hidden md:block" /> diferentes ambientes
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          class="group relative rounded-md overflow-hidden h-[420px] shadow-lg cursor-pointer"
+        >
+          <Image
+            src={banner1}
+            alt="imagem"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
+          >
+          </div>
+
+          <div class="absolute bottom-0 left-0 p-8 w-full">
+            <div class="w-6 h-[2px] bg-[#40D1DF] mb-4"></div>
+            <p
+              class="text-gray-300 text-[10px] tracking-[0.2em] uppercase mb-1"
+            >
+              Climatizadores
+            </p>
+            <h3 class="text-white text-2xl font-bold leading-tight">
+              Ambientes<br />Industriais
+            </h3>
+          </div>
+        </div>
+
+        <div
+          class="group relative rounded-md overflow-hidden h-[420px] shadow-lg cursor-pointer"
+        >
+          <Image
+            src={banner2}
+            alt="imagem"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
+          >
+          </div>
+
+          <div class="absolute bottom-0 left-0 p-8 w-full">
+            <div class="w-6 h-[2px] bg-[#40D1DF] mb-4"></div>
+            <p
+              class="text-gray-300 text-[10px] tracking-[0.2em] uppercase mb-1"
+            >
+              Climatizadores
+            </p>
+            <h3 class="text-white text-2xl font-bold leading-tight">
+              Ambientes<br />Residenciais
+            </h3>
+          </div>
+        </div>
+
+        <div
+          class="group relative rounded-md overflow-hidden h-[420px] shadow-lg cursor-pointer"
+        >
+          <Image
+            src={banner3}
+            alt="imagem"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
+          >
+          </div>
+
+          <div class="absolute bottom-0 left-0 p-8 w-full">
+            <div class="w-6 h-[2px] bg-[#40D1DF] mb-4"></div>
+            <p
+              class="text-gray-300 text-[10px] tracking-[0.2em] uppercase mb-1"
+            >
+              Climatizadores
+            </p>
+            <h3 class="text-white text-2xl font-bold leading-tight">
+              Espaços<br />Comerciais
+            </h3>
+          </div>
+        </div>
+
+        <div
+          class="group relative rounded-md overflow-hidden h-[420px] shadow-lg cursor-pointer"
+        >
+          <Image
+            src={banner4}
+            alt="imagem"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
+          >
+          </div>
+
+          <div class="absolute bottom-0 left-0 p-8 w-full">
+            <div class="w-6 h-[2px] bg-[#40D1DF] mb-4"></div>
+            <p
+              class="text-gray-300 text-[10px] tracking-[0.2em] uppercase mb-1"
+            >
+              Climatizadores
+            </p>
+            <h3 class="text-white text-2xl font-bold leading-tight">
+              Prédios &<br />Empresas
+            </h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bg-[#F5F8F8] py-20 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center"
+      >
+        <div>
+          <span
+            class="text-[#40C4D8] text-[13px] font-bold uppercase tracking-wider mb-3 flex items-center w-full gap-2"
+          >
+            <span class="w-1.5 h-1.5 bg-[#40C4D8] inline-block"></span> APLICAÇÕES
+          </span>
+
+          <h2
+            class="text-4xl lg:text-[44px] font-bold text-[#2D3748] leading-[1.15] mb-12"
+          >
+            Soluções inteligentes <br class="hidden lg:block" /> para climatização
+          </h2>
+
+          <div class="flex flex-col gap-10">
+            <div class="flex gap-6 items-start">
+              <div
+                class="w-14 h-14 rounded-full bg-[#40D1DF] flex items-center justify-center flex-shrink-0 text-white shadow-lg shadow-cyan-500/20"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"></path>
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-xl font-bold text-[#2D3748] mb-2">
+                  Climatizadores eficientes
+                </h4>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                  Se o ambiente precisa de circulação constante e conforto
+                  térmico, temos a solução ideal.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-6 items-start">
+              <div
+                class="w-14 h-14 rounded-full bg-[#40D1DF] flex items-center justify-center flex-shrink-0 text-white shadow-lg shadow-cyan-500/20"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-7 w-7"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M14.482 17.065a4 4 0 10-4.964-6.13m4.964 6.13L15.5 21l-3-1v-4.5m2.018-4.565A4 4 0 108.935 6.48m6.13 4.964l1-3.5 1 3m-9.13 4.964A4 4 0 106.48 8.935m6.13 4.964L9 15.5l1 3h4.5"
+                  ></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-xl font-bold text-[#2D3748] mb-2">
+                  Climatizadores modernos
+                </h4>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                  Trabalhamos com as melhores marcas de climatizadores. Aqui
+                  você encontra produtos modernos e de alta performance.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white p-8 lg:p-12 rounded-sm shadow-[0_15px_50px_rgba(0,0,0,0.04)]"
+        >
+          <h3 class="text-[22px] font-bold text-[#2D3748] mb-6">
+            Como funciona um climatizador evaporativo?
+          </h3>
+
+          <p class="text-gray-500 text-[15px] leading-relaxed mb-4">
+            O sistema puxa o ar quente do ambiente e o direciona para um painel
+            evaporativo umedecido.
+          </p>
+
+          <p class="text-gray-500 text-[15px] leading-relaxed mb-8">
+            Ao passar por esse painel, o ar perde calor naturalmente e retorna
+            ao ambiente mais fresco e renovado.
+          </p>
+
+          <ul class="flex flex-col gap-4 mb-8">
+            <li class="flex items-center gap-3 text-gray-500 text-[15px]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-[#40D1DF] flex-shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Captação do ar quente
+            </li>
+            <li class="flex items-center gap-3 text-gray-500 text-[15px]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-[#40D1DF] flex-shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Passagem pelo painel evaporativo
+            </li>
+            <li class="flex items-center gap-3 text-gray-500 text-[15px]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-[#40D1DF] flex-shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Resfriamento natural
+            </li>
+            <li class="flex items-center gap-3 text-gray-500 text-[15px]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-[#40D1DF] flex-shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Distribuição do ar fresco
+            </li>
+          </ul>
+
+          <p
+            class="text-gray-500 text-[14px] mt-8 pt-6 border-t border-gray-100"
+          >
+            Resultado: ambiente mais agradável e ventilado.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div
+      class="flex flex-col md:flex-row gap-6 py-6 justify-center items-center max-w-7xl mx-auto font-sans"
+    >
+      <div
+        class="relative w-full md:w-1/2 h-[350px] md:h-[400px] rounded-xl overflow-hidden shadow-lg group cursor-pointer"
+      >
+        <Image
+          src={card1}
+          alt="imagem"
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
+        >
+        </div>
+
+        <div
+          class="absolute bottom-0 left-0 p-8 flex flex-col items-start z-10"
+        >
+          <div class="w-6 h-[2px] bg-cyan-400 mb-3"></div>
+
+          <span
+            class="text-gray-200 text-xs font-bold tracking-widest uppercase mb-1"
+          >
+            Best Clima
+          </span>
+
+          <h2
+            class="text-white text-3xl font-bold leading-tight mb-4 text-left"
+          >
+            Climatizadores<br />Para Indústrias
+          </h2>
+
+          <span
+            class="text-white text-sm font-bold tracking-widest uppercase hover:text-cyan-400 transition-colors"
+          >
+            Saiba Mais
+          </span>
+        </div>
+      </div>
+
+      <div
+        class="relative w-full md:w-1/2 h-[350px] md:h-[400px] rounded-xl overflow-hidden shadow-lg group cursor-pointer"
+      >
+        <Image
+          src={card2}
+          alt="imagem"
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"
+        >
+        </div>
+
+        <div
+          class="absolute bottom-0 left-0 p-8 flex flex-col items-start z-10"
+        >
+          <div class="w-6 h-[2px] bg-cyan-400 mb-3"></div>
+
+          <span
+            class="text-gray-200 text-xs font-bold tracking-widest uppercase mb-1"
+          >
+            Best Clima
+          </span>
+
+          <h2
+            class="text-white text-3xl font-bold leading-tight mb-4 text-left"
+          >
+            Climatizadores<br />Para Residências
+          </h2>
+
+          <span
+            class="text-white text-sm font-bold tracking-widest uppercase hover:text-cyan-400 transition-colors"
+          >
+            Saiba Mais
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Vantagens bgColor="#fff" />
+  <section
+    class="bg-[#f6f9f8] py-30 font-sans flex justify-center mt-10 items-center"
+  >
+    <div class="max-w-6xl w-full mx-auto">
+      <div class="text-center mb-12">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <div class="w-1.5 h-1.5 bg-[#40d3ca]"></div>
+          <span
+            class="text-[#40d3ca] text-sm font-bold uppercase tracking-widest"
+            >FAQ</span
+          >
+        </div>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800">
+          Perguntas Frequentes
+        </h2>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="w-full lg:w-2/3 flex flex-col gap-4">
+          <details
+            class="group bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden"
+            open
+          >
+            <summary
+              class="flex justify-between items-center cursor-pointer p-6 list-none [&::-webkit-details-marker]:hidden"
+            >
+              <h3 class="text-gray-800 font-semibold pr-4">
+                Qual a diferença entre climatizador industrial e climatizador
+                residencial?
+              </h3>
+              <span class="text-[#40d3ca] text-2xl shrink-0">
+                <span class="block group-open:hidden">+</span>
+                <span class="hidden group-open:block">&minus;</span>
+              </span>
+            </summary>
+            <div
+              class="px-6 pb-6 text-sm text-gray-500 leading-relaxed border-t border-transparent"
+            >
+              O climatizador industrial é projetado para grandes ambientes, com
+              alta vazão de ar e maior capacidade de resfriamento, enquanto o
+              climatizador residencial é mais compacto, ideal para casas,
+              apartamentos e pequenos espaços.
+            </div>
+          </details>
+
+          <details
+            class="group bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden"
+          >
+            <summary
+              class="flex justify-between items-center cursor-pointer p-6 list-none [&::-webkit-details-marker]:hidden"
+            >
+              <h3 class="text-gray-800 font-semibold pr-4">
+                Climatizadores realmente reduzem a temperatura do ambiente?
+              </h3>
+              <span class="text-[#40d3ca] text-2xl shrink-0">
+                <span class="block group-open:hidden">+</span>
+                <span class="hidden group-open:block">&minus;</span>
+              </span>
+            </summary>
+            <div
+              class="px-6 pb-6 text-sm text-gray-500 leading-relaxed border-t border-transparent"
+            >
+              Sim, os climatizadores reduzem a temperatura do ambiente através
+              do processo de evaporação da água, podendo diminuir em até 10°C a
+              12°C dependendo da umidade relativa do ar no local.
+            </div>
+          </details>
+
+          <details
+            class="group bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden"
+          >
+            <summary
+              class="flex justify-between items-center cursor-pointer p-6 list-none [&::-webkit-details-marker]:hidden"
+            >
+              <h3 class="text-gray-800 font-semibold pr-4">
+                Qual o consumo de energia de um climatizador em comparação ao
+                ar-condicionado?
+              </h3>
+              <span class="text-[#40d3ca] text-2xl shrink-0">
+                <span class="block group-open:hidden">+</span>
+                <span class="hidden group-open:block">&minus;</span>
+              </span>
+            </summary>
+            <div
+              class="px-6 pb-6 text-sm text-gray-500 leading-relaxed border-t border-transparent"
+            >
+              O consumo de energia de um climatizador é significativamente
+              menor, chegando a ser até 90% mais econômico que um
+              ar-condicionado de capacidade equivalente, pois utiliza apenas
+              motores para o ventilador e uma pequena bomba d'água.
+            </div>
+          </details>
+        </div>
+
+        <div class="w-full lg:w-1/3">
+          <div
+            class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 flex flex-col items-center text-center"
+          >
+            <div class="mb-6">
+              <svg
+                class="w-20 h-20 text-[#40d3ca]"
+                viewBox="0 0 100 100"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M40 75C26.1929 75 15 63.8071 15 50C15 36.1929 26.1929 25 40 25C53.8071 25 65 36.1929 65 50C65 54.1432 64.0041 58.0537 62.2479 61.5367C61.4682 63.0827 61.5422 65.011 62.6288 66.4239L66.75 71.78C67.3333 72.5383 66.7932 73.6667 65.84 73.6667H53.5C52.2686 73.6667 51.0858 74.1528 50.2104 75.0189L48.5 76.7112C46.1246 75.6148 43.148 75 40 75Z"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linejoin="round"></path>
+                <circle cx="32" cy="50" r="3" fill="currentColor"></circle>
+                <circle cx="40" cy="50" r="3" fill="currentColor"></circle>
+                <circle cx="48" cy="50" r="3" fill="currentColor"></circle>
+                <path
+                  d="M70 70C78.2843 70 85 63.2843 85 55C85 46.7157 78.2843 40 70 40C68.3976 40 66.8538 40.2514 65.4023 40.7138"
+                  stroke="#6b7280"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+                <path
+                  d="M75 75C75 75 78.5 78 81 78C82.5 78 83 76 82 74C81 72 80 69 80 69"
+                  stroke="#6b7280"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+              </svg>
+            </div>
+
+            <h3 class="text-xl font-bold text-gray-800 mb-4">
+              Ainda com dúvidas?
+            </h3>
+            <p class="text-sm text-gray-500 mb-8 leading-relaxed">
+              Quer saber mais sobre os nossos climatizadores, tirar dúvidas e
+              enviar uma solicitação de orçamento? Ligue ou clique no botão
+              abaixo e fale com a equipe da Best Clima.
+            </p>
+
+            <div class="flex items-center gap-3 mb-6">
+              <svg
+                class="w-6 h-6 text-[#40d3ca]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                ></path>
+              </svg>
+              <div class="text-left">
+                <div class="text-xs text-gray-400">Fale Conosco</div>
+                <div class="font-bold text-gray-800 text-sm">
+                  (11) 98392-4544
+                </div>
+              </div>
+            </div>
+
+            <button
+              class="w-full bg-[#40d3ca] hover:bg-[#35c0b8] transition-colors tex t-white font-semibold py-3 px-6 rounded-md"
+            >
+              Fale Conosco
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<Wpp />
+  <section class="py-16 lg:py-24 bg-white font-sans">
+    <div class="container 2xl:max-w-[1320px] mx-auto px-[15px]">
+      <div class="text-center mb-16">
+        <span
+          class="text-[#40C4D8] font-bold tracking-[0.2em] text-sm uppercase mb-4 flex items-center justify-center gap-2"
+        >
+          <span class="w-1.5 h-1.5 bg-[#40C4D8] inline-block"></span> BLOG & INFORMAÇÕES
+        </span>
+        <h2
+          class="text-3xl md:text-4xl lg:text-[46px] font-light text-gray-800 mb-6"
+        >
+          Blog e Notícias
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div
+          class="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow duration-300"
+        >
+          <div class="relative h-64 overflow-hidden">
+            <Image
+              src={blog1}
+              alt="imagem"
+              class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+            />
+
+            <div
+              class="absolute top-4 right-4 bg-[#40C4D8] text-white text-xs font-bold px-3 py-1 rounded"
+            >
+              BLOG BEST CLIMA
+            </div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4 leading-tight">
+              Climatizador Evaporativo Residencial
+            </h3>
+            <p class="text-gray-500 text-[14px] leading-relaxed mb-6">
+              Quis sunt duis laboris eiusmod in sint dolore sit pariatur
+              consequat commodo aliqua nulla ad dolor aliquip incididunt
+              voluptate est aliquip adipisicing...
+            </p>
+            <a
+              href="#"
+              class="inline-block bg-gray-200 hover:bg-[#40C4D8] hover:text-white text-gray-800 font-semibold py-2.5 px-6 rounded transition-all"
+            >
+              Continuar Lendo
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div
+          class="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow duration-300"
+        >
+          <div class="relative h-64 overflow-hidden">
+            <Image
+              src={blog2}
+              alt="imagem"
+              class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+            />
+            <div
+              class="absolute top-4 right-4 bg-[#40C4D8] text-white text-xs font-bold px-3 py-1 rounded"
+            >
+              BLOG BEST CLIMA
+            </div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4 leading-tight">
+              Aprenda Como Escolher O Climatizador Ideal
+            </h3>
+            <p class="text-gray-500 text-[14px] leading-relaxed mb-6">
+              Quis sunt duis laboris eiusmod in sint dolore sit pariatur
+              consequat commodo aliqua nulla ad dolor aliquip incididunt
+              voluptate est aliquip adipisicing...
+            </p>
+            <a
+              href="#"
+              class="inline-block bg-gray-200 hover:bg-[#40C4D8] hover:text-white text-gray-800 font-semibold py-2.5 px-6 rounded transition-all"
+            >
+              Continuar Lendo
+            </a>
+          </div>
+        </div>
+        <div
+          class="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-lg transition-shadow duration-300"
+        >
+          <div class="relative h-64 overflow-hidden">
+            <Image
+              src={blog3}
+              alt="imagem"
+              class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+            />
+            <div
+              class="absolute top-4 right-4 bg-[#40C4D8] text-white text-xs font-bold px-3 py-1 rounded"
+            >
+              BLOG BEST CLIMA
+            </div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4 leading-tight">
+              Vantagens De Utilizar Um Climatizador Industrial
+            </h3>
+            <p class="text-gray-500 text-[14px] leading-relaxed mb-6">
+              Quis sunt duis laboris eiusmod in sint dolore sit pariatur
+              consequat commodo aliqua nulla ad dolor aliquip incididunt
+              voluptate est aliquip adipisicing...
+            </p>
+            <a
+              href="#"
+              class="inline-block bg-gray-200 hover:bg-[#40C4D8] hover:text-white text-gray-800 font-semibold py-2.5 px-6 rounded transition-all"
+            >
+              Continuar Lendo
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Lider />
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const track = document.getElementById("sliderTrack");
+      const btnNext = document.getElementById("btnNext");
+      const btnPrev = document.getElementById("btnPrev");
+      const cards = document.querySelectorAll(".card");
+
+      let currentIndex = 0;
+
+      function updateSlider() {
+        // Quantos cards aparecem dependendo do tamanho da tela (Mobile: 1, Desktop: 3)
+        const cardsVisiveis = window.innerWidth >= 768 ? 3 : 1;
+        const indexMaximo = cards.length - cardsVisiveis;
+
+        // Desabilita os botões se chegar no limite
+        btnPrev.disabled = currentIndex === 0;
+        btnNext.disabled = currentIndex >= indexMaximo;
+
+        // Mede o tamanho exato de um card + o espaço (gap) de 32px
+        const cardWidth = cards[0].offsetWidth;
+        const gap = 32;
+        const deslocamento = (cardWidth + gap) * currentIndex;
+
+        // Empurra o trilho inteiro para a esquerda
+        track.style.transform = `translateX(-${deslocamento}px)`;
+      }
+
+      // Ações dos Cliques
+      btnNext.addEventListener("click", () => {
+        const cardsVisiveis = window.innerWidth >= 768 ? 3 : 1;
+        if (currentIndex < cards.length - cardsVisiveis) {
+          currentIndex++;
+          updateSlider();
+        }
+      });
+
+      btnPrev.addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateSlider();
+        }
+      });
+
+      // Se o usuário redimensionar a tela, zera o carrossel pra não bugar
+      window.addEventListener("resize", () => {
+        currentIndex = 0;
+        updateSlider();
+      });
+
+      // Inicia a checagem dos botões
+      updateSlider();
+    });
+  </script>
 </Layout>

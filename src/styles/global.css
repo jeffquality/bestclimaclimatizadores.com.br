@@ -6,7 +6,7 @@
     --color-main-200: #95e6a8;
     --color-main-300: #5fd97d;
     --color-main-400: #2ecf5a;
-    --color-main-500: #00ac25;
+    --color-main-500: #45CED6;
     --color-main-600: #009921;
     --color-main-700: #007b1b;
     --color-main-800: #005c14;
@@ -1233,3 +1233,20 @@ footer .flex.social i.fa-instagram {
   width: min(100% - 1rem, 80rem);
   margin-inline: auto;
 }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* FORÇANDO O TAMANHO DAS BOLINHAS NO CSS PARA O TAILWIND NÃO IGNORAR */
+        .dot-active {
+            width: 10px !important;
+            height: 10px !important;
+            background-color: #22d3ee !important; /* cyan-400 */
+        }
+        .dot-inactive {
+            width: 6px !important;
+            height: 6px !important;
+            background-color: #d1d5db !important; /* gray-300 */
+        }
+        .dot-inactive:hover {
+            background-color: #9ca3af !important; /* gray-400 */
+        }

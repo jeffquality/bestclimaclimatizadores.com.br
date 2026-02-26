@@ -1,0 +1,37 @@
+---
+import { config } from "@/data/config";
+---
+<section class="bg-gradient-to-r from-[#40C4D8] to-[#0F5677] py-12 lg:py-16">
+    <div class="container 2xl:max-w-[1320px] mx-auto px-[15px]">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <h2 class="text-xl md:text-2xl lg:text-3xl font-semibold text-white flex gap-3">
+            <div class="mb-[-10px]">
+              <svg
+                width="37"
+                height="37"
+                viewBox="0 0 28 28"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M13.5625 0C6.07212 0 0 6.07212 0 13.5625C0 21.0529 6.07212 27.125 13.5625 27.125C21.0529 27.125 27.125 21.0529 27.125 13.5625C27.125 6.07212 21.0529 0 13.5625 0ZM13.5625 2.625C19.6072 2.625 24.5 7.51685 24.5 13.5625C24.5 19.6072 19.6081 24.5 13.5625 24.5C7.51778 24.5 2.625 19.6081 2.625 13.5625C2.625 7.51778 7.51685 2.625 13.5625 2.625ZM21.2299 9.74898L19.9975 8.50659C19.7422 8.24928 19.3267 8.24759 19.0694 8.50287L11.3392 16.1709L8.06936 12.8745C7.81413 12.6172 7.39862 12.6155 7.14131 12.8708L5.89887 14.1032C5.64156 14.3584 5.63987 14.7739 5.89515 15.0313L10.8597 20.0361C11.115 20.2934 11.5305 20.2951 11.7878 20.0398L21.2262 10.6771C21.4835 10.4218 21.4851 10.0063 21.2299 9.74898Z"
+                  fill="white"></path>
+              </svg>
+            </div>
+            Líder em Climatizadores de Qualidade
+          </h2>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href={config.company.contact.phones.whatsapp.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-primary text-white font-bold py-3 px-8 rounded-lg shadow-lg transition-all flex items-center justify-center gap-3 text-base"
+          >
+            Solicitar Orçamento
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
