@@ -1,0 +1,462 @@
+---
+// src/pages/produtos/[slug].astro
+import Layout from "../../layouts/Layout.astro";
+import Wpp from "src/components/section/Wpp.astro";
+import { Image } from "astro:assets";
+import bg from "src/assets/produtos-externa/banner.png";
+import { produtos } from "src/data/produtos";
+
+export async function getStaticPaths() {
+    return produtos.map((produto) => {
+        return {
+            params: { slug: produto.slug },
+            props: { produto },
+        };
+    });
+}
+
+const { produto } = Astro.props;
+
+// Puxando a galeria principal
+const galeria = produto.galeria || [];
+
+// Pegamos os outros produtos e embaralhamos de forma ALEATÓRIA
+const outrosProdutosAleatorios = produtos
+    .filter((p) => p.slug !== produto.slug)
+    .sort(() => Math.random() - 0.5); // Isso embaralha a lista!
+---
+
+<Layout
+    title={`${produto.nome.replace("<br />", " ")} - Best Clima`}
+    description={produto.descricao}
+    jsonLdItems={["website", "organization", "services"]}
+>
+    <section
+        class="relative w-full h-64 md:h-80 flex items-center overflow-hidden"
+    >
+        <Image
+            src={bg}
+            alt="Banner"
+            class="absolute inset-0 w-full h-full object-cover"
+        />
+
+        <div
+            class="container mx-auto px-6 md:px-12 z-10 flex flex-col md:flex-row justify-between items-center w-full"
+        >
+            <div class="text-white">
+                <div
+                    class="inline-block bg-white/10 px-3 py-1 rounded-full mb-4"
+                >
+                    <span
+                        class="text-xs font-bold uppercase tracking-wider flex items-center"
+                    >
+                        <span class="w-1.5 h-1.5 bg-white mr-2"></span> PRODUTOS
+                    </span>
+                </div>
+
+                <h2
+                    class="text-4xl md:text-5xl font-semibold mb-2 drop-shadow-md"
+                    set:html={produto.nome}
+                />
+
+                <nav class="text-sm text-white/90">
+                    <a href="/" class="hover:underline text-white">Home</a>
+                    <span class="mx-2 text-white">&gt;</span>
+                    <a href="/produtos" class="hover:underline text-white"
+                        >Produtos</a
+                    >
+                    <span class="mx-2 text-white">&gt;</span>
+                    <span
+                        class="font-medium text-white"
+                        set:html={produto.nome}
+                    />
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto py-16 px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row gap-10">
+            <div class="w-full lg:w-[55%] flex gap-4 h-[450px] sm:h-[550px]">
+                <div
+                    class="w-20 sm:w-24 flex flex-col justify-between items-center"
+                >
+                    <button
+                        id="btn-prev"
+                        class="bg-gray-100 hover:bg-gray-200 w-full h-10 flex items-center justify-center rounded transition"
+                    >
+                        <svg
+                            class="w-5 h-5 text-gray-600"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            ><path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M5 15l7-7 7 7"></path></svg
+                        >
+                    </button>
+
+                    <div
+                        class="flex flex-col gap-3 overflow-hidden py-2 w-full"
+                    >
+                        {
+                            galeria.map((img, index) => (
+                                <button
+                                    class="thumbnail-btn border-2 border-gray-100 rounded-lg p-2 bg-white hover:border-cyan-300 transition-colors"
+                                    data-index={index}
+                                >
+                                    <Image
+                                        src={img}
+                                        alt={`Thumb ${index}`}
+                                        class="w-full h-14 sm:h-16 object-contain pointer-events-none"
+                                    />
+                                </button>
+                            ))
+                        }
+                    </div>
+
+                    <button
+                        id="btn-next"
+                        class="bg-[#48D1CC] hover:bg-cyan-400 w-full h-10 flex items-center justify-center rounded transition"
+                    >
+                        <svg
+                            class="w-5 h-5 text-white"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            ><path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"></path></svg
+                        >
+                    </button>
+                </div>
+
+                <div
+                    class="flex-1 border border-gray-200 rounded-2xl bg-white p-6 sm:p-10 flex items-center justify-center relative"
+                >
+                    <Image
+                        id="main-product-image"
+                        src={galeria[0]}
+                        alt="Produto"
+                        class="w-full h-full object-contain transition-opacity duration-300"
+                    />
+                </div>
+            </div>
+
+            <div
+                class="w-full lg:w-[45%] flex flex-col justify-center pt-4 lg:pt-0"
+            >
+                <span
+                    class="text-[#48D1CC] font-bold text-xs tracking-widest uppercase"
+                    >{produto.categoria}</span
+                >
+                <h1
+                    class="text-3xl sm:text-4xl font-bold text-slate-800 mt-2 leading-tight"
+                    set:html={produto.nome}
+                />
+
+                <div class="text-yellow-400 mt-4 mb-6 flex gap-1">★★★★★</div>
+
+                <div
+                    class="border-t border-b border-gray-100 py-5 flex flex-col sm:flex-row sm:items-center justify-between mb-6"
+                >
+                    <span class="text-2xl font-medium text-slate-500"
+                        >Preço Sob Consulta</span
+                    >
+                    <span
+                        class="text-[#48D1CC] text-sm flex items-center gap-1 font-medium mt-2 sm:mt-0"
+                    >
+                        <svg
+                            width="13"
+                            height="13"
+                            viewBox="0 0 9 9"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            ><path
+                                d="M4.35938 0C1.95175 0 0 1.95175 0 4.35938C0 6.767 1.95175 8.71875 4.35938 8.71875C6.767 8.71875 8.71875 6.767 8.71875 4.35938C8.71875 1.95175 6.767 0 4.35938 0ZM4.35938 0.84375C6.30232 0.84375 7.875 2.41613 7.875 4.35938C7.875 6.30232 6.30262 7.875 4.35938 7.875C2.41643 7.875 0.84375 6.30262 0.84375 4.35938C0.84375 2.41643 2.41613 0.84375 4.35938 0.84375ZM6.8239 3.1336L6.42776 2.73426C6.34572 2.65155 6.21216 2.65101 6.12946 2.73306L3.64475 5.1978L2.59372 4.13824C2.51169 4.05554 2.37813 4.05499 2.29542 4.13703L1.89606 4.53317C1.81336 4.61521 1.81281 4.74877 1.89487 4.83149L3.49063 6.44017C3.57267 6.52287 3.70622 6.52342 3.78893 6.44136L6.82272 3.43192C6.90541 3.34986 6.90594 3.2163 6.8239 3.1336Z"
+                                fill="#45CED6"></path></svg
+                        >
+                        Qualidade Best Clima
+                    </span>
+                </div>
+
+                <p class="text-slate-500 mb-8 leading-relaxed text-sm">
+                    {produto.descricao}
+                </p>
+
+                <div>
+                    <button
+                        class="bg-[#48D1CC] hover:bg-cyan-400 text-white font-medium py-3.5 px-8 rounded transition shadow-sm mb-8 text-sm"
+                    >
+                        Solicitar Orçamento
+                    </button>
+                </div>
+
+                <div
+                    class="flex flex-col sm:flex-row gap-6 text-sm text-slate-500 items-start sm:items-center"
+                >
+                    <span class="flex items-center gap-2">
+                        <svg
+                            width="15"
+                            height="14"
+                            viewBox="0 0 15 14"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            ><path
+                                d="M7.25 5.80372H7.2565M9.85 5.80372H9.8565M4.65 5.80372H4.6565M13.75 9.59401C13.75 9.92909 13.613 10.2505 13.3692 10.4874C13.1254 10.7243 12.7948 10.8574 12.45 10.8574H3.8882C3.54345 10.8575 3.21284 10.9907 2.9691 11.2276L1.5378 12.6187C1.47326 12.6814 1.39103 12.7241 1.30152 12.7414C1.212 12.7587 1.11922 12.7498 1.0349 12.7159C0.950579 12.6819 0.878507 12.6244 0.827796 12.5507C0.777085 12.4769 0.750012 12.3902 0.75 12.3015V2.01343C0.75 1.67835 0.886964 1.35699 1.13076 1.12005C1.37456 0.883111 1.70522 0.75 2.05 0.75H12.45C12.7948 0.75 13.1254 0.883111 13.3692 1.12005C13.613 1.35699 13.75 1.67835 13.75 2.01343V9.59401Z"
+                                stroke="#71717A"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"></path></svg
+                        >
+                        Dúvidas? Fale Conosco
+                    </span>
+                    <span class="hidden sm:block text-gray-300">|</span>
+                    <span class="flex items-center gap-2">
+                        Telefone: <a
+                            href="tel:11983924544"
+                            class="text-[#48D1CC] font-bold hover:underline"
+                            >(11) 98392-4544</a
+                        >
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 py-8 border border-gray-200 bg-[#FAFAFA]"
+        >
+            <div class="flex flex-col items-center text-center px-4">
+                <div class="text-[#48D1CC] mb-3 text-3xl">
+                    <svg
+                        width="36"
+                        height="30"
+                        viewBox="0 0 36 30"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        ><path
+                            d="M36 0H12.7266V6.39844H6.60938L4.07812 14.8359H0V25.3828H4.21875V25.4531C4.21875 27.7734 6.11719 29.6719 8.4375 29.6719C10.8281 29.6719 12.7266 27.7734 12.7266 25.4531V25.3828H23.2734V25.4531C23.2734 27.7734 25.1719 29.6719 27.5625 29.6719C29.8828 29.6719 31.7812 27.7734 31.7812 25.4531V25.3828H36V0ZM8.22656 8.50781H12.7266V14.8359H6.32812L8.22656 8.50781ZM8.4375 27.5625C7.3125 27.5625 6.32812 26.5781 6.32812 25.4531C6.32812 24.2578 7.3125 23.3438 8.4375 23.3438C9.63281 23.3438 10.6172 24.2578 10.6172 25.4531C10.6172 26.5781 9.63281 27.5625 8.4375 27.5625ZM27.5625 27.5625C26.3672 27.5625 25.3828 26.5781 25.3828 25.4531C25.3828 24.2578 26.3672 23.3438 27.5625 23.3438C28.6875 23.3438 29.6719 24.2578 29.6719 25.4531C29.6719 26.5781 28.6875 27.5625 27.5625 27.5625ZM33.8906 23.2734H31.1484C30.375 22.0078 29.0391 21.2344 27.5625 21.2344C26.0156 21.2344 24.6797 22.0078 23.9062 23.2734H12.0938C11.3203 22.0078 9.98438 21.2344 8.4375 21.2344C6.96094 21.2344 5.625 22.0078 4.85156 23.2734H2.10938V16.9453H14.8359V2.10938H33.8906V23.2734Z"
+                            fill="#45CED6"></path></svg
+                    >
+                </div>
+                <h4 class="font-bold text-slate-800 mb-2">Entrega ágil</h4>
+                <p class="text-sm text-slate-500">
+                    Entrega em diversas regiões do país
+                </p>
+            </div>
+            <div
+                class="flex flex-col items-center text-center px-4 md:border-l md:border-r border-gray-200"
+            >
+                <div class="text-[#48D1CC] mb-3 text-3xl">
+                    <svg
+                        width="37"
+                        height="37"
+                        viewBox="0 0 37 37"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        ><path
+                            d="M17.3068 3.44234C17.3725 3.30953 17.4741 3.19774 17.6 3.11958C17.7259 3.04142 17.8711 3 18.0193 3C18.1675 3 18.3127 3.04142 18.4386 3.11958C18.5645 3.19774 18.6661 3.30953 18.7318 3.44234L22.1968 10.4608C22.4251 10.9228 22.762 11.3225 23.1787 11.6255C23.5955 11.9286 24.0795 12.126 24.5893 12.2008L32.3383 13.3348C32.4851 13.3561 32.6231 13.418 32.7365 13.5136C32.85 13.6092 32.9344 13.7347 32.9803 13.8758C33.0262 14.0168 33.0317 14.168 32.9962 14.312C32.9607 14.456 32.8855 14.5873 32.7793 14.6908L27.1753 20.1478C26.8057 20.508 26.5292 20.9526 26.3696 21.4433C26.2099 21.934 26.1719 22.4562 26.2588 22.9648L27.5818 30.6748C27.6077 30.8216 27.5919 30.9727 27.536 31.1109C27.4802 31.249 27.3867 31.3688 27.2661 31.4563C27.1455 31.5439 27.0028 31.5958 26.8541 31.6062C26.7054 31.6165 26.5568 31.5849 26.4253 31.5148L19.4983 27.8728C19.0419 27.6332 18.5341 27.508 18.0186 27.508C17.503 27.508 16.9952 27.6332 16.5388 27.8728L9.6133 31.5148C9.4818 31.5845 9.3334 31.6158 9.18498 31.6052C9.03656 31.5947 8.89408 31.5427 8.77374 31.4552C8.65341 31.3677 8.56005 31.2481 8.50429 31.1102C8.44852 30.9722 8.43259 30.8214 8.4583 30.6748L9.7798 22.9663C9.8671 22.4574 9.82928 21.9349 9.66961 21.4439C9.50994 20.9529 9.23321 20.5081 8.8633 20.1478L3.2593 14.6923C3.15219 14.5889 3.07629 14.4574 3.04024 14.313C3.0042 14.1685 3.00946 14.0168 3.05542 13.8751C3.10138 13.7335 3.1862 13.6076 3.30022 13.5118C3.41423 13.416 3.55286 13.3542 3.7003 13.3333L11.4478 12.2008C11.9582 12.1266 12.4429 11.9294 12.8602 11.6263C13.2775 11.3232 13.6149 10.9232 13.8433 10.4608L17.3068 3.44234Z"
+                            stroke="#45CED6"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path></svg
+                    >
+                </div>
+                <h4 class="font-bold text-slate-800 mb-2">Máxima qualidade</h4>
+                <p class="text-sm text-slate-500">
+                    Fabricado com matéria-prima de alta qualidade
+                </p>
+            </div>
+            <div class="flex flex-col items-center text-center px-4">
+                <div class="text-[#48D1CC] mb-3 text-3xl">
+                    <svg
+                        width="36"
+                        height="37"
+                        viewBox="0 0 36 37"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        ><path
+                            d="M36 3.16406V20.0391C36 21.7969 34.5938 23.2031 32.8359 23.2031H31.7812V21.0938H32.8359C33.3984 21.0938 33.8906 20.6016 33.8906 20.0391V3.16406C33.8906 2.60156 33.3984 2.10938 32.8359 2.10938H3.16406C2.60156 2.10938 2.10938 2.60156 2.10938 3.16406V20.0391C2.10938 20.6016 2.60156 21.0938 3.16406 21.0938H6.32812V27.2109L10.125 23.9062L11.5312 25.5234L4.21875 31.9219V23.2031H3.16406C1.40625 23.2031 0 21.7969 0 20.0391V3.16406C0 1.40625 1.40625 0 3.16406 0H32.8359C34.5938 0 36 1.40625 36 3.16406ZM29.6719 20.1797V26.6484C29.6719 28.4062 28.2656 29.8125 26.5078 29.8125H25.4531V36.2812L17.7188 29.8125H15.8906C14.1328 29.8125 12.7266 28.4062 12.7266 26.6484V20.1797C12.7266 18.4219 14.1328 17.0156 15.8906 17.0156H26.5078C28.2656 17.0156 29.6719 18.4219 29.6719 20.1797ZM27.5625 20.1797C27.5625 19.6172 27.0703 19.125 26.5078 19.125H15.8906C15.3281 19.125 14.8359 19.6172 14.8359 20.1797V26.6484C14.8359 27.2109 15.3281 27.7031 15.8906 27.7031H18.4922L23.3438 31.7812V27.7031H26.5078C27.0703 27.7031 27.5625 27.2109 27.5625 26.6484V20.1797Z"
+                            fill="#45CED6"></path></svg
+                    >
+                </div>
+                <h4 class="font-bold text-slate-800 mb-2">Quer saber mais?</h4>
+                <p class="text-sm text-slate-500">
+                    Fale conosco: (11) 98392-4544
+                </p>
+            </div>
+        </div>
+
+        <div
+            class="mt-24 mb-10 text-center flex flex-col items-center relative w-full"
+        >
+            <span
+                class="text-[#48D1CC] text-xs font-bold uppercase tracking-widest"
+                >+ CONFIRA</span
+            >
+            <h2 class="text-3xl font-bold text-slate-800 mt-2 mb-10">
+                Conheça Outros<br />Produtos
+            </h2>
+
+            <div class="flex items-center w-full relative">
+                <button
+                    id="slider-prev"
+                    class="hidden md:flex w-10 h-16 bg-gray-200 hover:bg-gray-300 items-center justify-center transition absolute -left-10 z-10 rounded-sm"
+                >
+                    <svg
+                        class="w-6 h-6 text-slate-600"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        ><path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 19l-7-7 7-7"></path></svg
+                    >
+                </button>
+
+                <div
+                    id="slider-track"
+                    class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth w-full pb-4 hide-scrollbar"
+                >
+                    {
+                        outrosProdutosAleatorios.map((outroProduto) => (
+                            <a
+                                href={`/produtos/${outroProduto.slug}`}
+                                class="snap-start flex-shrink-0 w-[calc(100%)] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)]"
+                            >
+                                <div class="bg-white border border-gray-100 rounded-2xl py-8 flex flex-col items-center justify-between text-center min-h-[300px] transition-transform hover:shadow-lg">
+                                    <div class="flex-1 flex items-center justify-center w-full mb-6">
+                                        <Image
+                                            src={outroProduto.galeria[0]}
+                                            alt={outroProduto.nome}
+                                            class="object-contain"
+                                        />
+                                    </div>
+                                    <h3
+                                        class="text-slate-800 font-bold text-[15px] leading-tight px-4"
+                                        set :html={outroProduto.nome}
+                                    />
+                                </div>
+                            </a>
+                        ))
+                    }
+                </div>
+
+                <button
+                    id="slider-next"
+                    class="hidden md:flex w-10 h-16 bg-[#48D1CC] hover:bg-cyan-400 items-center justify-center transition absolute -right-10 z-10 rounded-sm"
+                >
+                    <svg
+                        class="w-6 h-6 text-white"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        ><path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M9 5l7 7-7 7"></path></svg
+                    >
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <Wpp />
+</Layout>
+
+<style>
+    .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
+
+<script>
+    // --- SCRIPT DA GALERIA PRINCIPAL (LADO ESQUERDO) ---
+    const thumbnails = document.querySelectorAll(".thumbnail-btn");
+    const mainImage = document.getElementById(
+        "main-product-image",
+    ) as HTMLImageElement;
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+
+    let currentIndex = 0;
+
+    function updateGallery(index) {
+        thumbnails.forEach((t, i) => {
+            if (i === index) {
+                t.classList.add("border-cyan-400");
+                t.classList.remove("border-gray-100");
+            } else {
+                t.classList.remove("border-cyan-400");
+                t.classList.add("border-gray-100");
+            }
+        });
+
+        const activeThumb = thumbnails[index];
+        const imgInside = activeThumb.querySelector("img");
+        if (imgInside && mainImage) {
+            mainImage.src = imgInside.src;
+            mainImage.srcset = imgInside.srcset;
+        }
+
+        currentIndex = index;
+    }
+
+    if (thumbnails.length > 0 && mainImage) {
+        updateGallery(0);
+
+        thumbnails.forEach((btn, index) => {
+            btn.addEventListener("click", () => {
+                updateGallery(index);
+            });
+        });
+
+        if (btnPrev) {
+            btnPrev.addEventListener("click", () => {
+                let newIndex = currentIndex - 1;
+                if (newIndex < 0) {
+                    newIndex = thumbnails.length - 1;
+                }
+                updateGallery(newIndex);
+            });
+        }
+
+        if (btnNext) {
+            btnNext.addEventListener("click", () => {
+                let newIndex = currentIndex + 1;
+                if (newIndex >= thumbnails.length) {
+                    newIndex = 0;
+                }
+                updateGallery(newIndex);
+            });
+        }
+    }
+
+    // --- SCRIPT DO CARROSSEL DE "OUTROS PRODUTOS" (RODAPÉ) ---
+    const sliderTrack = document.getElementById("slider-track");
+    const btnSliderPrev = document.getElementById("slider-prev");
+    const btnSliderNext = document.getElementById("slider-next");
+
+    if (sliderTrack && btnSliderPrev && btnSliderNext) {
+        // Ao clicar na seta da esquerda, rola o tamanho de 1 card para a esquerda
+        btnSliderPrev.addEventListener("click", () => {
+            sliderTrack.scrollBy({ left: -300, behavior: "smooth" });
+        });
+
+        // Ao clicar na seta da direita, rola o tamanho de 1 card para a direita
+        btnSliderNext.addEventListener("click", () => {
+            sliderTrack.scrollBy({ left: 300, behavior: "smooth" });
+        });
+    }
+</script>
