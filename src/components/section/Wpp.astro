@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import mascote from "src/assets/home/mascote.png";
-
+import { config } from "@/data/config";
 ---
 <section
     class="relative flex w-full flex-col items-center overflow-visible bg-gradient-to-r from-[#2eb0bd] via-[#42cddb] via-50% to-[#11697a] px-8 py-10 md:grid md:grid-cols-3 md:items-center md:px-16 md:py-10"
@@ -26,7 +26,8 @@ import mascote from "src/assets/home/mascote.png";
 
     <div class="my-10 flex justify-center md:my-0">
       <a
-        href="#"
+        href={config.company.contact.phones.whatsapp.url}
+        target="_blank"
         class="inline-flex items-center gap-3 rounded-lg bg-[#32d951] px-5 py-3.5 font-bold text-white transition-all hover:bg-[#28b343] hover:shadow-[0_0_20px_rgba(50,217,81,0.4)] active:scale-95 shadow-lg"
       >
         <svg class="h-6 w-6 fill-white" viewBox="0 0 24 24">

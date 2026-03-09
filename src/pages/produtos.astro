@@ -3,10 +3,8 @@
 import Layout from "../layouts/Layout.astro";
 import Wpp from "src/components/section/Wpp.astro";
 import { Image } from "astro:assets";
-// Verifique se o caminho do seu banner está em produtos-externa ou interna
 import bg from "src/assets/produtos-externa/banner.png"; 
 
-// Importando nosso array atualizado
 import { produtos } from "src/data/produtos"; 
 ---
 
@@ -57,12 +55,12 @@ import { produtos } from "src/data/produtos";
                     <div class="bg-[#FAFAFA] rounded-2xl py-5 flex flex-col items-center justify-between text-center min-h-[340px] transition-transform hover:scale-105 hover:shadow-lg">
                         <div class="flex-1 flex items-center justify-center w-full mb-6">
                             <Image
-                                src={produto.galeria[0]} 
+                                src={produto.imagemExterna} 
                                 alt={produto.nome}
-                                class="object-contain"
+                                class="object-contain "
                             />
                         </div>
-                        <h3
+                        <h3 
                             class="text-slate-800 font-bold text-[15px] leading-tight px-4"
                             set:html={produto.nome}
                         />

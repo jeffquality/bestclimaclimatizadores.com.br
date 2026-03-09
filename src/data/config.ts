@@ -22,7 +22,7 @@ export const config = {
         },
         whatsapp: {
           label: "(11) 5052-3371",
-          url: "https://wa.me/551150523371",
+          url: "https://wa.me/5511983924544",
           share: "https://api.whatsapp.com/send?&text=Olá%2C%20gostaria%20de%20saber%20mais%20informações.",
         },
       },

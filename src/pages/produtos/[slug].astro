@@ -3,8 +3,9 @@
 import Layout from "../../layouts/Layout.astro";
 import Wpp from "src/components/section/Wpp.astro";
 import { Image } from "astro:assets";
-import bg from "src/assets/produtos-externa/banner.png";
+import bg from "src/assets/produtos-interna/banner.png";
 import { produtos } from "src/data/produtos";
+import { config } from "@/data/config";
 
 export async function getStaticPaths() {
     return produtos.map((produto) => {
@@ -23,7 +24,7 @@ const galeria = produto.galeria || [];
 // Pegamos os outros produtos e embaralhamos de forma ALEATÓRIA
 const outrosProdutosAleatorios = produtos
     .filter((p) => p.slug !== produto.slug)
-    .sort(() => Math.random() - 0.5); // Isso embaralha a lista!
+    .sort(() => Math.random() - 0.5);
 ---
 
 <Layout
@@ -53,12 +54,10 @@ const outrosProdutosAleatorios = produtos
                         <span class="w-1.5 h-1.5 bg-white mr-2"></span> PRODUTOS
                     </span>
                 </div>
-
                 <h2
                     class="text-4xl md:text-5xl font-semibold mb-2 drop-shadow-md"
                     set:html={produto.nome}
                 />
-
                 <nav class="text-sm text-white/90">
                     <a href="/" class="hover:underline text-white">Home</a>
                     <span class="mx-2 text-white">&gt;</span>
@@ -97,7 +96,6 @@ const outrosProdutosAleatorios = produtos
                                 d="M5 15l7-7 7 7"></path></svg
                         >
                     </button>
-
                     <div
                         class="flex flex-col gap-3 overflow-hidden py-2 w-full"
                     >
@@ -116,7 +114,6 @@ const outrosProdutosAleatorios = produtos
                             ))
                         }
                     </div>
-
                     <button
                         id="btn-next"
                         class="bg-[#48D1CC] hover:bg-cyan-400 w-full h-10 flex items-center justify-center rounded transition"
@@ -134,7 +131,6 @@ const outrosProdutosAleatorios = produtos
                         >
                     </button>
                 </div>
-
                 <div
                     class="flex-1 border border-gray-200 rounded-2xl bg-white p-6 sm:p-10 flex items-center justify-center relative"
                 >
@@ -155,7 +151,7 @@ const outrosProdutosAleatorios = produtos
                     >{produto.categoria}</span
                 >
                 <h1
-                    class="text-3xl sm:text-4xl font-bold text-slate-800 mt-2 leading-tight"
+                    class="text-3xl sm:text-3xl font-semibold text-slate-800 mt-2 leading-tight"
                     set:html={produto.nome}
                 />
 
@@ -184,20 +180,46 @@ const outrosProdutosAleatorios = produtos
                     </span>
                 </div>
 
-                <p class="text-slate-500 mb-8 leading-relaxed text-sm">
+                <p class="text-slate-500 mb-6 leading-relaxed text-sm">
                     {produto.descricao}
                 </p>
 
+                {
+                    produto.especificacoes &&
+                        produto.especificacoes.length > 0 && (
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4 mb-8 text-sm text-slate-500">
+                                {produto.especificacoes.map((spec) => (
+                                    <div>
+                                        <span class="font-bold text-slate-700">
+                                            {spec.nome}:
+                                        </span>{" "}
+                                        {spec.valor}
+                                    </div>
+                                ))}
+                            </div>
+                        )
+                }
+
+                {
+                    produto.legendaBotao && (
+                        <p
+                            class="text-sm text-slate-500 mb-5"
+                            set:html={produto.legendaBotao}
+                        />
+                    )
+                }
+
                 <div>
-                    <button
+                    <a
+                        href="/contato"
                         class="bg-[#48D1CC] hover:bg-cyan-400 text-white font-medium py-3.5 px-8 rounded transition shadow-sm mb-8 text-sm"
                     >
                         Solicitar Orçamento
-                    </button>
+                    </a>
                 </div>
 
                 <div
-                    class="flex flex-col sm:flex-row gap-6 text-sm text-slate-500 items-start sm:items-center"
+                    class="flex flex-col sm:flex-row gap-6 text-sm text-slate-500 items-start sm:items-center mt-2"
                 >
                     <span class="flex items-center gap-2">
                         <svg
@@ -218,7 +240,7 @@ const outrosProdutosAleatorios = produtos
                     <span class="hidden sm:block text-gray-300">|</span>
                     <span class="flex items-center gap-2">
                         Telefone: <a
-                            href="tel:11983924544"
+                            href={config.company.contact.phones.whatsapp.url}
                             class="text-[#48D1CC] font-bold hover:underline"
                             >(11) 98392-4544</a
                         >
@@ -286,22 +308,27 @@ const outrosProdutosAleatorios = produtos
                 </div>
                 <h4 class="font-bold text-slate-800 mb-2">Quer saber mais?</h4>
                 <p class="text-sm text-slate-500">
-                    Fale conosco: (11) 98392-4544
+                    Fale conosco: <a
+                        href={config.company.contact.phones.whatsapp.url}
+                        target="_blank">(11) 98392-4544</a
+                    >
                 </p>
             </div>
         </div>
-
+    </div>
+    <section class="bg-[#FAFAFA] py-20 mt-10">
         <div
-            class="mt-24 mb-10 text-center flex flex-col items-center relative w-full"
+            class="mb-10 text-center flex flex-col items-center relative w-full container"
         >
             <span
-                class="text-[#48D1CC] text-xs font-bold uppercase tracking-widest"
-                >+ CONFIRA</span
+                class="text-[#40C4D8] text-[13px] font-semibold uppercase tracking-wider mb-3 flex items-center justify-center w-full gap-2"
             >
-            <h2 class="text-3xl font-bold text-slate-800 mt-2 mb-10">
+                <span class="w-1.5 h-1.5 bg-[#40C4D8] inline-block uppercase"
+                ></span> Confira
+            </span>
+            <h2 class="text-4xl font-semibold text-slate-800 mt-2 mb-10">
                 Conheça Outros<br />Produtos
             </h2>
-
             <div class="flex items-center w-full relative">
                 <button
                     id="slider-prev"
@@ -319,7 +346,6 @@ const outrosProdutosAleatorios = produtos
                             d="M15 19l-7-7 7-7"></path></svg
                     >
                 </button>
-
                 <div
                     id="slider-track"
                     class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth w-full pb-4 hide-scrollbar"
@@ -333,21 +359,20 @@ const outrosProdutosAleatorios = produtos
                                 <div class="bg-white border border-gray-100 rounded-2xl py-8 flex flex-col items-center justify-between text-center min-h-[300px] transition-transform hover:shadow-lg">
                                     <div class="flex-1 flex items-center justify-center w-full mb-6">
                                         <Image
-                                            src={outroProduto.galeria[0]}
+                                            src={outroProduto.imagemExterna}
                                             alt={outroProduto.nome}
-                                            class="object-contain"
+                                            class="object-contain max-h-72"
                                         />
                                     </div>
                                     <h3
                                         class="text-slate-800 font-bold text-[15px] leading-tight px-4"
-                                        set :html={outroProduto.nome}
+                                        set:html={outroProduto.nome}
                                     />
                                 </div>
                             </a>
                         ))
                     }
                 </div>
-
                 <button
                     id="slider-next"
                     class="hidden md:flex w-10 h-16 bg-[#48D1CC] hover:bg-cyan-400 items-center justify-center transition absolute -right-10 z-10 rounded-sm"
@@ -366,8 +391,7 @@ const outrosProdutosAleatorios = produtos
                 </button>
             </div>
         </div>
-    </div>
-
+    </section>
     <Wpp />
 </Layout>
 
@@ -382,7 +406,6 @@ const outrosProdutosAleatorios = produtos
 </style>
 
 <script>
-    // --- SCRIPT DA GALERIA PRINCIPAL (LADO ESQUERDO) ---
     const thumbnails = document.querySelectorAll(".thumbnail-btn");
     const mainImage = document.getElementById(
         "main-product-image",
@@ -443,18 +466,15 @@ const outrosProdutosAleatorios = produtos
         }
     }
 
-    // --- SCRIPT DO CARROSSEL DE "OUTROS PRODUTOS" (RODAPÉ) ---
     const sliderTrack = document.getElementById("slider-track");
     const btnSliderPrev = document.getElementById("slider-prev");
     const btnSliderNext = document.getElementById("slider-next");
 
     if (sliderTrack && btnSliderPrev && btnSliderNext) {
-        // Ao clicar na seta da esquerda, rola o tamanho de 1 card para a esquerda
         btnSliderPrev.addEventListener("click", () => {
             sliderTrack.scrollBy({ left: -300, behavior: "smooth" });
         });
 
-        // Ao clicar na seta da direita, rola o tamanho de 1 card para a direita
         btnSliderNext.addEventListener("click", () => {
             sliderTrack.scrollBy({ left: 300, behavior: "smooth" });
         });
