@@ -1,0 +1,120 @@
+---
+import type { FaqSection } from 'src/schemas/faq';
+import { Icon } from 'astro-icon/components';
+
+export interface Props {
+  section: FaqSection;
+}
+
+const { tag, title, description, questions } = Astro.props.section;
+---
+
+<section class={`overflow-hidden mx-auto max-w-7xl py-10 md:py-20 px-5`}>
+  <!-- COLUNA ESQUERDA -->
+  <div class="flex flex-col items-start justify-start gap-4 mb-10">
+    <h2 class="text-5xl font-semibold text-primary">{title}</h2>
+
+    {description && <p class={`text-main-600 font-semibold text-base`}>{description}</p>}
+  </div>
+  <!-- COLUNA DIREITA - FAQ -->
+  <div class="flex flex-col items-start gap-6" id="faq-container">
+    {
+      questions.map((q, i) => (
+        <details
+          class={`faq-item w-full rounded-xl border group transition-colors`}
+          data-index={i}
+        >
+          <summary class="faq-summary w-full flex justify-between items-center p-4 cursor-pointer list-none">
+            <span class="font-semibold text-[#3b3a3a]">{q.question}</span>
+
+            <span class="faq-icon-wrapper w-6 h-6 flex items-center justify-center rounded-full flex-shrink-0 ml-4 bg-zinc-200 text-zinc-800">
+              <Icon
+                name="lucide:plus"
+                class="faq-icon transition-transform duration-300"
+                width={18}
+                height={18}
+              />
+            </span>
+          </summary>
+
+          <div class="faq-content px-4 pb-4 text-base text-main-600 font-light" set:html={q.response} />
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  summary::-webkit-details-marker,
+  summary::marker {
+    display: none;
+  }
+
+  details[open] .faq-content {
+    animation: slideDown 0.3s ease-out;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach((item) => {
+      const summary = item.querySelector('.faq-summary');
+      const icon = item.querySelector('.faq-icon');
+      const iconWrapper = item.querySelector('.faq-icon-wrapper');
+
+      const updateStyles = () => {
+        const isOpen = item.hasAttribute('open');
+
+        if (isOpen) {
+          icon.style.transform = 'rotate(135deg)';
+          item.classList.add('open');
+          item.classList.remove('bg-zinc-50');
+          item.classList.add('bg-primary-50');
+          iconWrapper.classList.remove('bg-zinc-200', 'text-zinc-800');
+          iconWrapper.classList.add('bg-primary', 'text-white');
+        } else {
+          icon.style.transform = 'rotate(0deg)';
+          item.classList.remove('open');
+          item.classList.add('bg-zinc-50');
+          iconWrapper.classList.remove('bg-primary', 'text-white');
+          iconWrapper.classList.add('bg-zinc-200', 'text-zinc-800');
+        }
+      };
+
+      summary.addEventListener('click', () => {
+        const isOpen = item.hasAttribute('open');
+
+        if (!isOpen) {
+          faqItems.forEach((otherItem) => {
+            if (otherItem !== item && otherItem.hasAttribute('open')) {
+              otherItem.removeAttribute('open');
+
+              const otherIcon = otherItem.querySelector('.faq-icon');
+              const otherIconWrapper =
+                otherItem.querySelector('.faq-icon-wrapper');
+
+              otherIcon.style.transform = 'rotate(0deg)';
+              otherIconWrapper.classList.remove('bg-primary', 'text-white');
+              otherIconWrapper.classList.add('bg-zinc-200', 'text-zinc-800');
+            }
+          });
+        }
+
+        setTimeout(updateStyles, 0);
+      });
+    });
+  });
+</script>

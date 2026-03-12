@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { config } from '@/data/config.ts';
+import { faqContent } from '../content/faqContent.ts';
+import  Faq  from '../components/section/Faq.astro'
+
+---
+
+<Layout
+  title={`FAQ - ${config.company.name}`}
+  description=""
+  jsonLdItems={['website', 'organization', 'services']}
+>
+  <Faq section={faqContent} />
+</Layout>

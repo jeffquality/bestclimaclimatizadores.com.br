@@ -4,7 +4,9 @@ import { API_URL, API_KEY, config } from "../../data/config";
 import "../../styles/dinamicPage.css";
 import { generateJsonLdFromArticle } from "@/data/jsonld/jsonLdFromArticle";
 import type { Article } from "@/data/article";
-
+import bg from '../../assets/bg-blog.png'; // Ajuste o caminho da imagem do banner se necessário
+import { Image } from 'astro:assets';
+import Lider from "src/components/section/Lider.astro";
 export async function getStaticPaths() {
   const url = `${API_URL}/blog/articles/all/${API_KEY}`;
   const res = await fetch(url);
@@ -23,14 +25,29 @@ export async function getStaticPaths() {
 const { slug } = Astro.params as { slug: string };
 
 let article: Article | null = null;
+let recentArticles: Article[] = []; // Variável para a barra lateral
 
 try {
+  // Busca o artigo atual
   const res = await fetch(`${API_URL}/blog/articles/all/${API_KEY}/${slug}`);
   if (!res.ok) throw new Error(`Erro ao buscar artigo com slug: ${slug}`);
   article = await res.json();
+
+  // Busca todos os artigos para preencher os "Artigos Recentes" da Sidebar
+  const resAll = await fetch(`${API_URL}/blog/articles/all/${API_KEY}`);
+  if (resAll.ok) {
+    recentArticles = await resAll.json();
+  }
 } catch (err) {
-  console.error("Erro ao buscar o artigo:", err);
+  console.error("Erro ao buscar os dados:", err);
 }
+
+// Função auxiliar para formatar a data como "13 de fev"
+const formatDate = (dateString: string) => {
+  if (!dateString) return '';
+  const date = new Date(dateString);
+  return date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '');
+};
 ---
 
 {
@@ -38,48 +55,413 @@ try {
     <Layout
       title={article.title}
       description={article.description}
-      image={article.image || config.company.logo} // passar a imagem correta de fallback
+      image={article.image || config.company?.logo}
       jsonLdCustom={[generateJsonLdFromArticle(article)]}
     >
-      <article class="max-w-7xl flex flex-col items-center mx-auto px-4 py-10">
-        <div class="grid grid-cols-1 md:grid-cols-2">
-          {article.image && (
-            <img
-              src={article.image}
-              alt={article.title}
-              class="w-full min-h-80 object-cover rounded-xl mb-6"
-            />
-          )}
-          <div class="flex flex-col w-full p-4">
-            <span class="px-2 py-1 rounded-full bg-primary text-white w-fit text-xs">
-              {article.category?.name}
-            </span>
-            <h1 class="text-3xl font-bold mb-4">{article.title}</h1>
-            <p class="text-sm text-gray-500 mb-6">
-              Publicado em{" "}
-              {new Date(article.createdAt).toLocaleDateString("pt-BR")}
-              {article.author && ` por ${article.author.name}`}
+      
+      <section class="relative w-full h-64 md:h-80 flex items-center overflow-hidden">
+        <Image
+          src={bg}
+          alt="Fundo Blog"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+        
+        <div class="absolute inset-0 bg-gradient-to-r from-[#37C6D0]/90 to-[#37C6D0]/50 mix-blend-multiply"></div>
+
+        <div class="container mx-auto px-6 md:px-12 z-10 flex flex-col md:flex-row justify-between items-center w-full gap-6">
+          <div class="text-white max-w-2xl">
+            <div class="inline-block bg-white/20 px-3 py-1 rounded-full mb-4 backdrop-blur-sm">
+              <span class="text-xs font-bold uppercase tracking-wider flex items-center">
+                <span class="w-1.5 h-1.5 bg-white rounded-full mr-2"></span> BLOG
+              </span>
+            </div>
+
+            <h2 class="text-3xl md:text-5xl font-semibold mb-2 drop-shadow-md line-clamp-2">
+              {article.title}
+            </h2>
+
+            <nav class="text-sm text-white/90">
+              <a href="/" class="hover:underline text-white">Home</a>
+              <span class="mx-2 text-white">&gt;</span>
+              <a href="/blog" class="hover:underline text-white">Blog</a>
+              <span class="mx-2 text-white">&gt;</span>
+              <span class="font-medium text-white line-clamp-1 inline-block align-bottom">{article.title}</span>
+            </nav>
+          </div>
+
+          <div class="hidden md:block shrink-0">
+            <p class="text-white text-lg font-medium drop-shadow-md">
+              Confira os nossos artigos
             </p>
-            {article.tags?.length ? (
-              <div class="flex flex-wrap items-center gap-2 mt-2">
-                <span class="text-sm font-semibold text-gray-700">Tags:</span>
-                {article.tags.map((tag) => (
+          </div>
+        </div>
+      </section>
+
+      <div class="container mx-auto px-6 md:px-12 py-12 flex flex-col lg:flex-row gap-10">
+        
+        <main class="w-full lg:w-2/3 flex flex-col">
+          <article class="w-full">
+            
+            {article.image && (
+              <img
+                src={article.image}
+                alt={article.title}
+                class="w-full h-auto min-h-[300px] md:min-h-[400px] object-cover rounded-2xl mb-6"
+              />
+            )}
+
+            <div class="flex flex-wrap items-center gap-4 text-xs text-[#9195A2] mb-6 uppercase font-medium border-b border-gray-100 pb-4">
+              <span class="text-[#37C6D0]">
+                {article.category?.name || 'BLOG BEST CLIMA'}
+              </span>
+              
+              <div class="flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Postado em {formatDate(article.createdAt)}</span>
+              </div>
+              
+              <span>
+                Escrito por {article.author?.name || 'Leandro'} em {config.company?.name || 'Quality SMI'}
+              </span>
+            </div>
+
+            <h1 class="text-3xl md:text-4xl font-bold text-[#171D32] mb-8 leading-tight">
+              {article.title}
+            </h1>
+
+            <div class="prose prose-lg max-w-none text-[#4F5F82] article-content">
+              <Fragment set:html={article.content} />
+            </div>
+
+            {article.tags && article.tags.length > 0 && (
+              <div class="flex flex-wrap items-center gap-2 mt-10 pt-6 border-t border-gray-100">
+                <span class="text-sm font-semibold text-[#171D32]">Tags:</span>
+                {article.tags.map((tag: any) => (
                   <a
                     href={`/blog/tags/${tag.slug}`}
-                    class="text-xs bg-primary text-white px-3 py-1 rounded-full hover:opacity-90 transition"
+                    class="text-xs bg-[#37C6D0] text-white px-4 py-1.5 rounded-full hover:bg-[#2BA5AE] transition-colors"
                   >
                     {tag.name}
                   </a>
                 ))}
               </div>
-            ) : null}
-          </div>
-        </div>
+            )}
+          </article>
+        </main>
 
-        <div class="max-w-4xl prose prose-lg article-content">
-          <Fragment set:html={article.content} />
-        </div>
-      </article>
+        <aside class="w-full lg:w-1/3 flex flex-col gap-8">
+          
+          <div class="bg-[#F9FAFB] rounded-xl p-6 md:p-8">
+            <h4 class="mb-6 text-xl font-semibold text-[#171D32]">Artigos Recentes</h4>
+            <div class="flex flex-col gap-6">
+             {
+              recentArticles.length > 0 ? ( 
+               recentArticles
+                // Filtra para não mostrar o artigo atual na lista de recentes
+                .filter(a => a.id !== article?.id)
+                .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+                .slice(0, 4)
+                .map((recent: Article) => 
+                recent.image ? (
+                 <div class="flex gap-4 items-center">
+                  <a href={`/blog/${recent.slug}`} class="shrink-0 block">
+                   <img src={recent.image} alt={recent.title} class="w-20 h-20 object-cover rounded-md" />
+                  </a>
+                  <div class="flex flex-col">
+                   <div class="flex items-center text-[11px] text-[#9195A2] mb-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span>Postado em {formatDate(recent.createdAt)}</span>
+                   </div>
+                   <a href={`/blog/${recent.slug}`} class="block !no-underline">
+                    <p class="!font-medium text-sm text-[#171D32] line-clamp-3 leading-snug !m-0 hover:text-[#37C6D0] transition-colors">
+                     {recent.title} 
+                    </p>
+                   </a>
+                  </div>
+                 </div>
+                ) : null
+               )
+              ) : (
+               <p class="text-center text-gray-500 text-sm">Nenhum artigo encontrado.</p>
+              )
+             }
+            </div>
+          </div>
+
+          <div class="bg-[#F9FAFB] rounded-xl p-6 md:p-8">
+            <h4 class="mb-6 text-xl font-semibold text-[#171D32]">
+              Solicite seu orçamento
+            </h4>
+
+            <form class="w-full space-y-4" id="form-contato">
+              <div>
+                <input
+                  type="text"
+                  required
+                  name="nome"
+                  id="nome"
+                  placeholder="Nome:*"
+                  class="w-full px-4 py-3 bg-white border border-transparent focus:ring-1 focus:ring-[#37C6D0] outline-none rounded-sm text-sm text-[#33475B] placeholder:text-[#9195A2] placeholder:font-medium"
+                />
+              </div>
+              <div>
+                <input
+                  type="tel"
+                  required
+                  name="telefone"
+                  id="telefone"
+                  placeholder="Telefone:*"
+                  class="w-full px-4 py-3 bg-white border border-transparent focus:ring-1 focus:ring-[#37C6D0] outline-none rounded-sm text-sm text-[#33475B] placeholder:text-[#9195A2] placeholder:font-medium"
+                />
+              </div>
+              <div>
+                <input
+                  type="email"
+                  required
+                  name="email"
+                  id="email"
+                  placeholder="Email:*"
+                  class="w-full px-4 py-3 bg-white border border-transparent focus:ring-1 focus:ring-[#37C6D0] outline-none rounded-sm text-sm text-[#33475B] placeholder:text-[#9195A2] placeholder:font-medium"
+                />
+              </div>
+              <div>
+                <input
+                  type="text"
+                  name="produto"
+                  id="produto"
+                  placeholder="Produto de Interesse:"
+                  class="w-full px-4 py-3 bg-white border border-transparent focus:ring-1 focus:ring-[#37C6D0] outline-none rounded-sm text-sm text-[#33475B] placeholder:text-[#9195A2] placeholder:font-medium"
+                />
+              </div>
+              <div>
+                <input
+                  type="text"
+                  name="assunto"
+                  id="assunto"
+                  placeholder="Assunto:"
+                  class="w-full px-4 py-3 bg-white border border-transparent focus:ring-1 focus:ring-[#37C6D0] outline-none rounded-sm text-sm text-[#33475B] placeholder:text-[#9195A2] placeholder:font-medium"
+                />
+              </div>
+              <div>
+                <textarea
+                  required
+                  name="mensagem"
+                  id="mensagem"
+                  rows="3"
+                  placeholder="Mensagem:"
+                  class="w-full px-4 py-3 bg-white border border-transparent focus:ring-1 focus:ring-[#37C6D0] outline-none rounded-sm text-sm text-[#33475B] placeholder:text-[#9195A2] placeholder:font-medium resize-none"
+                ></textarea>
+              </div>
+              <div class="text-left pt-2">
+                <button
+                  type="submit"
+                  name="submit-contato"
+                  id="submit-contato"
+                  class="w-full sm:w-auto bg-[#37C6D0] hover:bg-[#2BA5AE] text-white font-semibold text-sm px-10 py-3 rounded transition-colors"
+                >
+                  Enviar
+                </button>
+              </div>
+            </form>
+          </div>
+        </aside>
+      </div>
+  <Lider />
+
+      <script>
+          const TRACKING_KEY = "tracking_data";
+
+          const cleanObject = (obj) => {
+              return Object.fromEntries(
+                  Object.entries(obj).filter(
+                      ([_, v]) => v !== null && v !== undefined && v !== "",
+                  ),
+              );
+          };
+
+          const form = document.getElementById("form-contato");
+          const button = document.getElementById("submit-contato");
+
+          const disableForm = () => {
+              form.querySelectorAll(".form-control").forEach(
+                  (el) => (el.disabled = true),
+              );
+              button.disabled = true;
+              button.innerText = "Enviando...";
+          };
+
+          const enableForm = () => {
+              form.querySelectorAll(".form-control").forEach(
+                  (el) => (el.disabled = false),
+              );
+              button.disabled = false;
+              button.innerText = "Enviar";
+          };
+
+          const getUserAgentInfo = () => {
+              const ua = navigator.userAgent;
+              let browser = "Unknown";
+              let version = "Unknown";
+              let os = "Unknown";
+
+              if (/Chrome\/([\d.]+)/.test(ua)) {
+                  browser = "Chrome";
+                  version = ua.match(/Chrome\/([\d.]+)/)[1];
+              } else if (/Firefox\/([\d.]+)/.test(ua)) {
+                  browser = "Firefox";
+                  version = ua.match(/Firefox\/([\d.]+)/)[1];
+              } else if (/Safari\/([\d.]+)/.test(ua) && !/Chrome/.test(ua)) {
+                  browser = "Safari";
+                  version = ua.match(/Version\/([\d.]+)/)?.[1] || "Unknown";
+              }
+
+              if (/Windows NT 10.0/.test(ua)) os = "Windows 10";
+              else if (/Windows NT 11.0/.test(ua)) os = "Windows 11";
+              else if (/Windows NT 6.1/.test(ua)) os = "Windows 7";
+              else if (/Mac OS X/.test(ua)) os = "Mac OS X";
+              else if (/Android/.test(ua)) os = "Android";
+              else if (/iPhone|iPad|iPod/.test(ua)) os = "iOS";
+
+              return { browser, version, os };
+          };
+
+          const sendEmail = async (emailValues) => {
+              try {
+                  const authRes = await fetch(
+                      "https://api.qualitysmi.com.br/auth.php?api_key=57eae222-65fd-4a61-9279-898cd42b3412",
+                  );
+                  const { token, erro } = await authRes.json();
+                  if (!token) throw new Error(erro || "Falha na autenticação");
+
+                  const formData = new FormData();
+                  Object.entries(emailValues).forEach(([k, v]) =>
+                      formData.append(k, v),
+                  );
+
+                  const res = await fetch(
+                      "https://api.qualitysmi.com.br/dispara-email.php",
+                      {
+                          method: "POST",
+                          headers: {
+                              api_key: "57eae222-65fd-4a61-9279-898cd42b3412",
+                              token,
+                          },
+                          body: formData,
+                      },
+                  );
+
+                  return res.json();
+              } catch (err) {
+                  console.error("Erro no envio de e-mail:", err);
+                  return { error: true, message: err.message };
+              }
+          };
+
+          const sendLead = async (leadValues) => {
+              try {
+                  const rawTracking = localStorage.getItem(TRACKING_KEY);
+                  const trackingData = rawTracking ? JSON.parse(rawTracking) : {};
+
+                  const trackingClean = cleanObject({
+                      trackingId: trackingData.trackingId,
+                      utmSource: trackingData.utm_source,
+                      utmMedium: trackingData.utm_medium,
+                      utmCampaign: trackingData.utm_campaign,
+                      utmTerm: trackingData.utm_term,
+                      utmContent: trackingData.utm_content,
+                      gclid: trackingData.gclid,
+                      fbclid: trackingData.fbclid,
+                      source: trackingData.source,
+                      referrer: trackingData.referrer,
+                      referrerSource: trackingData.referrer_source,
+                      firstVisit: trackingData.firstVisit,
+                      lastUpdated: trackingData.lastUpdated,
+                  });
+
+                  const leadClean = cleanObject(leadValues);
+
+                  const payload = {
+                      apiKey: "QSMI-q7yOuuFwktCb5KifQAf8yKR0mNPRXkWqR-4myypzdI-emktXwWOaG_GJYojhd97g",
+                      dataFormId: "form-fale-conosco",
+                      userAgent: getUserAgentInfo(),
+                      dataValues: { ...leadClean, ...trackingClean },
+                  };
+
+                  const res = await fetch(
+                      "https://sybkmis.qualitysmi.com.br/api/lead/create",
+                      {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify(payload),
+                      },
+                  );
+
+                  const result = await res.json().catch(() => null);
+
+                  return result;
+              } catch (err) {
+                  console.error("Erro no envio de lead:", err);
+              }
+          };
+
+          if (form) {
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                disableForm();
+
+                const nome = form.querySelector("#nome").value;
+                const email = form.querySelector("#email").value;
+                const telefone = form.querySelector("#telefone").value;
+                const mensagem = form.querySelector("#mensagem").value;
+
+                const emailValues = {
+                    nome,
+                    email,
+                    telefone,
+                    mensagem,
+                    cc: "backup@clientes.qualitysmi.com.br",
+                    url: window.location.href,
+                    emailContato: "contato@ekobioind.com.br",
+                };
+
+                const leadValues = {
+                    nome,
+                    email,
+                    telefone,
+                    mensagem,
+                };
+
+                try {
+                    const [_, leadResult] = await Promise.allSettled([
+                        sendEmail(emailValues),
+                        sendLead(leadValues),
+                    ]);
+
+                    if (
+                        leadResult.status === "fulfilled" &&
+                        leadResult.value &&
+                        !leadResult.value.error
+                    ) {
+                        window.location = "/envia-contato";
+                        form.reset();
+                        enableForm();
+                    } else {
+                        throw new Error("Falha ao enviar lead");
+                    }
+                } catch (err) {
+                    alert(
+                        "Não foi possível enviar sua mensagem. Tente novamente mais tarde.",
+                    );
+                    console.error(err);
+                    enableForm();
+                }
+            });
+          }
+      </script>
     </Layout>
   ) : (
     <Layout
